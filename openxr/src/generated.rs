@@ -3083,20 +3083,21 @@ pub enum Event<'a> {
     EyeCalibrationChangedML(EyeCalibrationChangedML<'a>),
     LocalizationChangedML(LocalizationChangedML<'a>),
     UserPresenceChangedEXT(UserPresenceChangedEXT<'a>),
+    Unknown,
 }
 impl<'a> Event<'a> {
     #[doc = r" Decode an event"]
     #[doc = r""]
-    #[doc = r" Returns `None` if the event type is not recognized, e.g. if it's from an unknown extension"]
+    #[doc = r" Returns `Unknown` if the event type is not recognized, e.g. if it's from an unknown extension"]
     #[doc = r""]
     #[doc = r" # Safety"]
     #[doc = r""]
     #[doc = r" `raw` must refer to an `EventDataBuffer` populated by a successful call to"]
     #[doc = r" `xrPollEvent`, which has not been moved since."]
-    pub unsafe fn from_raw(raw: &'a MaybeUninit<sys::EventDataBuffer>) -> Option<Self> {
+    pub unsafe fn from_raw(raw: &'a MaybeUninit<sys::EventDataBuffer>) -> Self {
         let raw = raw.as_ptr();
         unsafe {
-            Some(match (raw as *const sys::BaseInStructure).read().ty {
+            match (raw as *const sys::BaseInStructure).read().ty {
                 sys::StructureType::EVENT_DATA_EVENTS_LOST => {
                     let typed = &*(raw as *const sys::EventDataEventsLost);
                     Event::EventsLost(EventsLost::new(typed))
@@ -3219,10 +3220,8 @@ impl<'a> Event<'a> {
                     let typed = &*(raw as *const sys::EventDataUserPresenceChangedEXT);
                     Event::UserPresenceChangedEXT(UserPresenceChangedEXT::new(typed))
                 }
-                _ => {
-                    return None;
-                }
-            })
+                _ => Event::Unknown,
+            }
         }
     }
 }

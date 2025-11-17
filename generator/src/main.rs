@@ -1661,24 +1661,25 @@ impl Parser {
             #[non_exhaustive]
             pub enum Event<'a> {
                 #(#event_cases,)*
+                Unknown,
             }
 
             impl<'a> Event<'a> {
                 /// Decode an event
                 ///
-                /// Returns `None` if the event type is not recognized, e.g. if it's from an unknown extension
+                /// Returns `Unknown` if the event type is not recognized, e.g. if it's from an unknown extension
                 ///
                 /// # Safety
                 ///
                 /// `raw` must refer to an `EventDataBuffer` populated by a successful call to
                 /// `xrPollEvent`, which has not been moved since.
-                pub unsafe fn from_raw(raw: &'a MaybeUninit<sys::EventDataBuffer>) -> Option<Self> {
+                pub unsafe fn from_raw(raw: &'a MaybeUninit<sys::EventDataBuffer>) -> Self {
                     let raw = raw.as_ptr();
                     unsafe {
-                        Some(match (raw as *const sys::BaseInStructure).read().ty {
+                        match (raw as *const sys::BaseInStructure).read().ty {
                             #(#event_decodes)*
-                            _ => { return None; }
-                        })
+                            _ => Event::Unknown,
+                        }
                     }
                 }
             }

@@ -437,25 +437,21 @@ impl Instance {
         unsafe {
             // Work around a shortcoming in NLL as of 2019-03-22
             let storage: *mut EventDataBuffer = storage;
-            loop {
-                ((*storage).inner.as_mut_ptr() as *mut sys::BaseInStructure).write(
-                    sys::BaseInStructure {
-                        ty: sys::EventDataBuffer::TYPE,
-                        next: ptr::null(),
-                    },
-                );
-                let status = cvt((self.fp().poll_event)(
-                    self.as_raw(),
-                    (*storage).inner.as_mut_ptr(),
-                ))?;
-                if status == sys::Result::EVENT_UNAVAILABLE {
-                    return Ok(None);
-                }
-                debug_assert_eq!(status, sys::Result::SUCCESS);
-                if let x @ Some(_) = Event::from_raw(&(*storage).inner) {
-                    return Ok(x);
-                }
+            ((*storage).inner.as_mut_ptr() as *mut sys::BaseInStructure).write(
+                sys::BaseInStructure {
+                    ty: sys::EventDataBuffer::TYPE,
+                    next: ptr::null(),
+                },
+            );
+            let status = cvt((self.fp().poll_event)(
+                self.as_raw(),
+                (*storage).inner.as_mut_ptr(),
+            ))?;
+            if status == sys::Result::EVENT_UNAVAILABLE {
+                return Ok(None);
             }
+            debug_assert_eq!(status, sys::Result::SUCCESS);
+            Ok(Some(Event::from_raw(&(*storage).inner)))
         }
     }
 
@@ -795,6 +791,10 @@ impl EventDataBuffer {
         Self {
             inner: MaybeUninit::uninit(),
         }
+    }
+
+    pub fn as_raw(&self) -> &MaybeUninit<sys::EventDataBuffer> {
+        &self.inner
     }
 }
 
