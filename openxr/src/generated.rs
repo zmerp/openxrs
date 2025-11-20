@@ -11,22 +11,25 @@ pub use sys::platform::{
     EGLenum, VkComponentSwizzle, VkFilter, VkSamplerAddressMode, VkSamplerMipmapMode,
 };
 pub use sys::{
-    ActionType, AndroidSurfaceSwapchainFlagsFB, AndroidThreadTypeKHR, BlendFactorFB, BodyJointFB,
-    BodyJointLocationFB, BodyJointSetFB, BodySkeletonJointFB, Boxf, Color3f, Color4f, ColorSpaceFB,
-    CompareOpFB, CompositionLayerFlags, CompositionLayerImageLayoutFlagsFB,
-    CompositionLayerSecureContentFlagsFB, CompositionLayerSettingsFlagsFB,
-    CompositionLayerSpaceWarpInfoFlagsFB, DebugUtilsMessageSeverityFlagsEXT,
-    DebugUtilsMessageTypeFlagsEXT, DigitalLensControlFlagsALMALENCE, EnvironmentBlendMode,
+    ActionType, AndroidSurfaceSwapchainFlagsFB, AndroidThreadTypeKHR, BlendFactorFB, BodyJointBD,
+    BodyJointConfidenceHTC, BodyJointFB, BodyJointHTC, BodyJointLocationBD, BodyJointLocationFB,
+    BodyJointLocationHTC, BodyJointSetBD, BodyJointSetFB, BodyJointSetHTC, BodySkeletonJointFB,
+    BodySkeletonJointHTC, Boxf, Color3f, Color4f, ColorSpaceFB, CompareOpFB, CompositionLayerFlags,
+    CompositionLayerImageLayoutFlagsFB, CompositionLayerSecureContentFlagsFB,
+    CompositionLayerSettingsFlagsFB, CompositionLayerSpaceWarpInfoFlagsFB,
+    DebugUtilsMessageSeverityFlagsEXT, DebugUtilsMessageTypeFlagsEXT,
+    DigitalLensControlFlagsALMALENCE, EnvironmentBlendMode,
     EnvironmentDepthProviderCreateFlagsMETA, EnvironmentDepthSwapchainCreateFlagsMETA, Extent2Df,
     Extent2Di, Extent3Df, ExternalCameraAttachedToDeviceOCULUS, ExternalCameraExtrinsicsOCULUS,
     ExternalCameraIntrinsicsOCULUS, ExternalCameraStatusFlagsOCULUS, EyeCalibrationStatusML,
     EyeExpressionHTC, EyePositionFB, EyeVisibility, FaceConfidence2FB, FaceConfidenceFB,
     FaceExpression2FB, FaceExpressionFB, FaceExpressionSet2FB, FaceExpressionSetFB,
-    FaceTrackingDataSource2FB, FacialTrackingTypeHTC, ForceFeedbackCurlApplyLocationMNDX,
-    ForceFeedbackCurlLocationMNDX, FormFactor, FoveationConfigurationHTC, FoveationDynamicFB,
-    FoveationDynamicFlagsHTC, FoveationEyeTrackedProfileCreateFlagsMETA,
-    FoveationEyeTrackedStateFlagsMETA, FoveationLevelFB, FoveationLevelHTC, FoveationModeHTC, Fovf,
-    FrameEndInfoFlagsML, Frustumf, FutureStateEXT, GlobalDimmerFrameEndInfoFlagsML, HandEXT,
+    FaceTrackingDataSource2FB, FacialBlendShapeML, FacialExpressionBlendShapePropertiesFlagsML,
+    FacialTrackingTypeHTC, ForceFeedbackCurlApplyLocationMNDX, ForceFeedbackCurlLocationMNDX,
+    FormFactor, FoveationConfigurationHTC, FoveationDynamicFB, FoveationDynamicFlagsHTC,
+    FoveationEyeTrackedProfileCreateFlagsMETA, FoveationEyeTrackedStateFlagsMETA, FoveationLevelFB,
+    FoveationLevelHTC, FoveationModeHTC, Fovf, FrameEndInfoFlagsML, FrameSynthesisInfoFlagsEXT,
+    Frustumf, FullBodyJointMETA, FutureStateEXT, GlobalDimmerFrameEndInfoFlagsML, HandEXT,
     HandForearmJointULTRALEAP, HandJointEXT, HandJointLocationEXT, HandJointSetEXT,
     HandJointVelocityEXT, HandJointsMotionRangeEXT, HandMeshVertexMSFT, HandPoseTypeMSFT,
     HandTrackingAimFlagsFB, HandTrackingDataSourceEXT, HeadsetFitStatusML,
@@ -42,22 +45,32 @@ pub use sys::{
     PassthroughFlagsFB, PassthroughFormHTC, PassthroughLayerPurposeFB,
     PassthroughPreferenceFlagsMETA, PassthroughStateChangedFlagsFB, PerfSettingsDomainEXT,
     PerfSettingsLevelEXT, PerfSettingsNotificationLevelEXT, PerfSettingsSubDomainEXT,
-    PerformanceMetricsCounterFlagsMETA, PerformanceMetricsCounterUnitMETA,
+    PerformanceMetricsCounterFlagsMETA, PerformanceMetricsCounterUnitMETA, PersistenceLocationBD,
     PlaneDetectionCapabilityFlagsEXT, PlaneDetectionStateEXT, PlaneDetectorFlagsEXT,
-    PlaneDetectorOrientationEXT, PlaneDetectorSemanticTypeEXT, Posef, Quaternionf, Rect2Df,
-    Rect2Di, Rect3DfFB, ReferenceSpaceType, RenderModelFlagsFB, ReprojectionModeMSFT,
-    SceneComponentTypeMSFT, SceneComputeConsistencyMSFT, SceneComputeFeatureMSFT,
-    SceneComputeStateMSFT, SceneMarkerQRCodeSymbolTypeMSFT, SceneMarkerTypeMSFT,
-    SceneObjectTypeMSFT, ScenePlaneAlignmentTypeMSFT, SemanticLabelsSupportFlagsFB,
+    PlaneDetectorOrientationEXT, PlaneDetectorSemanticTypeEXT, PlaneOrientationBD, Posef,
+    Quaternionf, Rect2Df, Rect2Di, Rect3DfFB, ReferenceSpaceType, RenderModelFlagsFB,
+    ReprojectionModeMSFT, SceneComponentTypeMSFT, SceneComputeConsistencyMSFT,
+    SceneComputeFeatureMSFT, SceneComputeStateMSFT, SceneMarkerQRCodeSymbolTypeMSFT,
+    SceneMarkerTypeMSFT, SceneObjectTypeMSFT, ScenePlaneAlignmentTypeMSFT, SemanticLabelBD,
+    SemanticLabelsSupportFlagsFB, SenseDataProviderStateBD, SenseDataProviderTypeBD,
     SessionCreateFlags, SessionState, SpaceComponentTypeFB, SpaceLocationData, SpaceLocationFlags,
     SpacePersistenceModeFB, SpaceQueryActionFB, SpaceStorageLocationFB, SpaceVelocityData,
-    SpaceVelocityFlags, SpatialGraphNodeTypeMSFT, Spheref, StructureType, SwapchainCreateFlags,
+    SpaceVelocityFlags, SpatialAnchorCompletionResultML, SpatialAnchorConfidenceML,
+    SpatialBounded2DDataEXT, SpatialBufferEXT, SpatialBufferTypeEXT, SpatialCapabilityEXT,
+    SpatialCapabilityFeatureEXT, SpatialComponentTypeEXT, SpatialEntityComponentTypeBD,
+    SpatialEntityTrackingStateEXT, SpatialGraphNodeTypeMSFT, SpatialMarkerAprilTagDictEXT,
+    SpatialMarkerArucoDictEXT, SpatialMarkerDataEXT, SpatialMeshConfigFlagsBD, SpatialMeshDataEXT,
+    SpatialMeshLodBD, SpatialPersistenceContextResultEXT, SpatialPersistenceScopeEXT,
+    SpatialPersistenceStateEXT, SpatialPlaneAlignmentEXT, SpatialPlaneSemanticLabelEXT,
+    SpatialPolygon2DDataEXT, Spheref, StructureType, SwapchainCreateFlags,
     SwapchainCreateFoveationFlagsFB, SwapchainStateFoveationFlagsFB, SwapchainUsageFlags,
     SystemGraphicsProperties, TrackingOptimizationSettingsDomainQCOM,
     TrackingOptimizationSettingsHintQCOM, TriangleMeshFlagsFB, Vector2f, Vector3f, Vector4f,
     Vector4sFB, ViewConfigurationType, ViewStateFlags, VirtualKeyboardInputSourceMETA,
     VirtualKeyboardInputStateFlagsMETA, VirtualKeyboardLocationTypeMETA, VisibilityMaskTypeKHR,
     VulkanDeviceCreateFlagsKHR, VulkanInstanceCreateFlagsKHR, WindingOrderFB,
+    WorldMeshBlockResultML, WorldMeshBlockStatusML, WorldMeshDetectorFlagsML,
+    WorldMeshDetectorLodML,
 };
 #[doc = r" A subset of known extensions"]
 #[derive(Debug, Clone, Eq, PartialEq, Default)]
@@ -65,6 +78,14 @@ pub use sys::{
 pub struct ExtensionSet {
     pub almalence_digital_lens_control: bool,
     pub bd_controller_interaction: bool,
+    pub bd_body_tracking: bool,
+    pub bd_spatial_sensing: bool,
+    pub bd_spatial_anchor: bool,
+    pub bd_spatial_anchor_sharing: bool,
+    pub bd_spatial_scene: bool,
+    pub bd_spatial_mesh: bool,
+    pub bd_future_progress: bool,
+    pub bd_spatial_plane: bool,
     pub epic_view_configuration_fov: bool,
     pub ext_performance_settings: bool,
     pub ext_thermal_query: bool,
@@ -80,7 +101,10 @@ pub struct ExtensionSet {
     pub ext_samsung_odyssey_controller: bool,
     pub ext_hp_mixed_reality_controller: bool,
     pub ext_palm_pose: bool,
+    pub ext_frame_synthesis: bool,
     pub ext_uuid: bool,
+    pub ext_render_model: bool,
+    pub ext_interaction_render_model: bool,
     pub ext_hand_interaction: bool,
     pub ext_active_action_set_priority: bool,
     pub ext_local_floor: bool,
@@ -89,6 +113,12 @@ pub struct ExtensionSet {
     pub ext_future: bool,
     pub ext_user_presence: bool,
     pub ext_composition_layer_inverted_alpha: bool,
+    pub ext_spatial_entity: bool,
+    pub ext_spatial_plane_tracking: bool,
+    pub ext_spatial_marker_tracking: bool,
+    pub ext_spatial_anchor: bool,
+    pub ext_spatial_persistence: bool,
+    pub ext_spatial_persistence_operations: bool,
     pub fb_composition_layer_image_layout: bool,
     pub fb_composition_layer_alpha_blend: bool,
     #[cfg(target_os = "android")]
@@ -140,6 +170,7 @@ pub struct ExtensionSet {
     pub htc_passthrough: bool,
     pub htc_foveation: bool,
     pub htc_anchor: bool,
+    pub htc_body_tracking: bool,
     pub huawei_controller_interaction: bool,
     #[cfg(target_os = "android")]
     pub khr_android_thread_settings: bool,
@@ -172,29 +203,45 @@ pub struct ExtensionSet {
     pub khr_vulkan_enable2: bool,
     pub khr_composition_layer_equirect2: bool,
     pub khr_binding_modification: bool,
+    pub khr_extended_struct_name_lengths: bool,
     pub khr_swapchain_usage_input_attachment_bit: bool,
     pub khr_locate_spaces: bool,
     pub khr_maintenance1: bool,
+    pub logitech_mx_ink_stylus_interaction: bool,
     pub meta_foveation_eye_tracked: bool,
     pub meta_local_dimming: bool,
     pub meta_passthrough_preferences: bool,
     pub meta_virtual_keyboard: bool,
     pub meta_vulkan_swapchain_create_info: bool,
     pub meta_performance_metrics: bool,
+    pub meta_detached_controllers: bool,
     pub meta_headset_id: bool,
+    pub meta_hand_tracking_microgestures: bool,
     pub meta_recommended_layer_resolution: bool,
     pub meta_passthrough_color_lut: bool,
     pub meta_spatial_entity_mesh: bool,
     pub meta_automatic_layer_filter: bool,
+    pub meta_body_tracking_full_body: bool,
     pub meta_touch_controller_plus: bool,
+    pub meta_passthrough_layer_resumed_event: bool,
+    pub meta_spatial_entity_sharing: bool,
     pub meta_environment_depth: bool,
+    pub meta_simultaneous_hands_and_controllers: bool,
+    pub meta_colocation_discovery: bool,
+    pub meta_spatial_entity_group_sharing: bool,
     pub ml_ml2_controller_interaction: bool,
     pub ml_frame_end_info: bool,
     pub ml_global_dimmer: bool,
     pub ml_compat: bool,
     pub ml_marker_understanding: bool,
     pub ml_localization_map: bool,
+    pub ml_spatial_anchors: bool,
+    pub ml_spatial_anchors_storage: bool,
     pub ml_user_calibration: bool,
+    pub ml_system_notifications: bool,
+    pub ml_world_mesh_detection: bool,
+    pub ml_facial_expression: bool,
+    pub ml_view_configuration_depth_range_change: bool,
     pub mnd_headless: bool,
     pub mnd_swapchain_usage_input_attachment_bit: bool,
     pub msft_unbounded_reference_space: bool,
@@ -249,6 +296,30 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 raw::ControllerInteractionBD::NAME => {
                     out.bd_controller_interaction = true;
                 }
+                raw::BodyTrackingBD::NAME => {
+                    out.bd_body_tracking = true;
+                }
+                raw::SpatialSensingBD::NAME => {
+                    out.bd_spatial_sensing = true;
+                }
+                raw::SpatialAnchorBD::NAME => {
+                    out.bd_spatial_anchor = true;
+                }
+                raw::SpatialAnchorSharingBD::NAME => {
+                    out.bd_spatial_anchor_sharing = true;
+                }
+                raw::SpatialSceneBD::NAME => {
+                    out.bd_spatial_scene = true;
+                }
+                raw::SpatialMeshBD::NAME => {
+                    out.bd_spatial_mesh = true;
+                }
+                raw::FutureProgressBD::NAME => {
+                    out.bd_future_progress = true;
+                }
+                raw::SpatialPlaneBD::NAME => {
+                    out.bd_spatial_plane = true;
+                }
                 raw::ViewConfigurationFovEPIC::NAME => {
                     out.epic_view_configuration_fov = true;
                 }
@@ -292,8 +363,17 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 raw::PalmPoseEXT::NAME => {
                     out.ext_palm_pose = true;
                 }
+                raw::FrameSynthesisEXT::NAME => {
+                    out.ext_frame_synthesis = true;
+                }
                 raw::UuidEXT::NAME => {
                     out.ext_uuid = true;
+                }
+                raw::RenderModelEXT::NAME => {
+                    out.ext_render_model = true;
+                }
+                raw::InteractionRenderModelEXT::NAME => {
+                    out.ext_interaction_render_model = true;
                 }
                 raw::HandInteractionEXT::NAME => {
                     out.ext_hand_interaction = true;
@@ -318,6 +398,24 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 }
                 raw::CompositionLayerInvertedAlphaEXT::NAME => {
                     out.ext_composition_layer_inverted_alpha = true;
+                }
+                raw::SpatialEntityEXT::NAME => {
+                    out.ext_spatial_entity = true;
+                }
+                raw::SpatialPlaneTrackingEXT::NAME => {
+                    out.ext_spatial_plane_tracking = true;
+                }
+                raw::SpatialMarkerTrackingEXT::NAME => {
+                    out.ext_spatial_marker_tracking = true;
+                }
+                raw::SpatialAnchorEXT::NAME => {
+                    out.ext_spatial_anchor = true;
+                }
+                raw::SpatialPersistenceEXT::NAME => {
+                    out.ext_spatial_persistence = true;
+                }
+                raw::SpatialPersistenceOperationsEXT::NAME => {
+                    out.ext_spatial_persistence_operations = true;
                 }
                 raw::CompositionLayerImageLayoutFB::NAME => {
                     out.fb_composition_layer_image_layout = true;
@@ -468,6 +566,9 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 raw::AnchorHTC::NAME => {
                     out.htc_anchor = true;
                 }
+                raw::BodyTrackingHTC::NAME => {
+                    out.htc_body_tracking = true;
+                }
                 raw::ControllerInteractionHUAWEI::NAME => {
                     out.huawei_controller_interaction = true;
                 }
@@ -548,6 +649,9 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 raw::BindingModificationKHR::NAME => {
                     out.khr_binding_modification = true;
                 }
+                raw::ExtendedStructNameLengthsKHR::NAME => {
+                    out.khr_extended_struct_name_lengths = true;
+                }
                 raw::SwapchainUsageInputAttachmentBitKHR::NAME => {
                     out.khr_swapchain_usage_input_attachment_bit = true;
                 }
@@ -556,6 +660,9 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 }
                 raw::Maintenance1KHR::NAME => {
                     out.khr_maintenance1 = true;
+                }
+                raw::MxInkStylusInteractionLOGITECH::NAME => {
+                    out.logitech_mx_ink_stylus_interaction = true;
                 }
                 raw::FoveationEyeTrackedMETA::NAME => {
                     out.meta_foveation_eye_tracked = true;
@@ -575,8 +682,14 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 raw::PerformanceMetricsMETA::NAME => {
                     out.meta_performance_metrics = true;
                 }
+                raw::DetachedControllersMETA::NAME => {
+                    out.meta_detached_controllers = true;
+                }
                 raw::HeadsetIdMETA::NAME => {
                     out.meta_headset_id = true;
+                }
+                raw::HandTrackingMicrogesturesMETA::NAME => {
+                    out.meta_hand_tracking_microgestures = true;
                 }
                 raw::RecommendedLayerResolutionMETA::NAME => {
                     out.meta_recommended_layer_resolution = true;
@@ -590,11 +703,29 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 raw::AutomaticLayerFilterMETA::NAME => {
                     out.meta_automatic_layer_filter = true;
                 }
+                raw::BodyTrackingFullBodyMETA::NAME => {
+                    out.meta_body_tracking_full_body = true;
+                }
                 raw::TouchControllerPlusMETA::NAME => {
                     out.meta_touch_controller_plus = true;
                 }
+                raw::PassthroughLayerResumedEventMETA::NAME => {
+                    out.meta_passthrough_layer_resumed_event = true;
+                }
+                raw::SpatialEntitySharingMETA::NAME => {
+                    out.meta_spatial_entity_sharing = true;
+                }
                 raw::EnvironmentDepthMETA::NAME => {
                     out.meta_environment_depth = true;
+                }
+                raw::SimultaneousHandsAndControllersMETA::NAME => {
+                    out.meta_simultaneous_hands_and_controllers = true;
+                }
+                raw::ColocationDiscoveryMETA::NAME => {
+                    out.meta_colocation_discovery = true;
+                }
+                raw::SpatialEntityGroupSharingMETA::NAME => {
+                    out.meta_spatial_entity_group_sharing = true;
                 }
                 raw::Ml2ControllerInteractionML::NAME => {
                     out.ml_ml2_controller_interaction = true;
@@ -614,8 +745,26 @@ impl<'a> FromIterator<&'a [u8]> for ExtensionSet {
                 raw::LocalizationMapML::NAME => {
                     out.ml_localization_map = true;
                 }
+                raw::SpatialAnchorsML::NAME => {
+                    out.ml_spatial_anchors = true;
+                }
+                raw::SpatialAnchorsStorageML::NAME => {
+                    out.ml_spatial_anchors_storage = true;
+                }
                 raw::UserCalibrationML::NAME => {
                     out.ml_user_calibration = true;
+                }
+                raw::SystemNotificationsML::NAME => {
+                    out.ml_system_notifications = true;
+                }
+                raw::WorldMeshDetectionML::NAME => {
+                    out.ml_world_mesh_detection = true;
+                }
+                raw::FacialExpressionML::NAME => {
+                    out.ml_facial_expression = true;
+                }
+                raw::ViewConfigurationDepthRangeChangeML::NAME => {
+                    out.ml_view_configuration_depth_range_change = true;
                 }
                 raw::HeadlessMND::NAME => {
                     out.mnd_headless = true;
@@ -734,6 +883,15 @@ impl ExtensionSet {
                 && !other.almalence_digital_lens_control,
             bd_controller_interaction: self.bd_controller_interaction
                 && !other.bd_controller_interaction,
+            bd_body_tracking: self.bd_body_tracking && !other.bd_body_tracking,
+            bd_spatial_sensing: self.bd_spatial_sensing && !other.bd_spatial_sensing,
+            bd_spatial_anchor: self.bd_spatial_anchor && !other.bd_spatial_anchor,
+            bd_spatial_anchor_sharing: self.bd_spatial_anchor_sharing
+                && !other.bd_spatial_anchor_sharing,
+            bd_spatial_scene: self.bd_spatial_scene && !other.bd_spatial_scene,
+            bd_spatial_mesh: self.bd_spatial_mesh && !other.bd_spatial_mesh,
+            bd_future_progress: self.bd_future_progress && !other.bd_future_progress,
+            bd_spatial_plane: self.bd_spatial_plane && !other.bd_spatial_plane,
             epic_view_configuration_fov: self.epic_view_configuration_fov
                 && !other.epic_view_configuration_fov,
             ext_performance_settings: self.ext_performance_settings
@@ -758,7 +916,11 @@ impl ExtensionSet {
             ext_hp_mixed_reality_controller: self.ext_hp_mixed_reality_controller
                 && !other.ext_hp_mixed_reality_controller,
             ext_palm_pose: self.ext_palm_pose && !other.ext_palm_pose,
+            ext_frame_synthesis: self.ext_frame_synthesis && !other.ext_frame_synthesis,
             ext_uuid: self.ext_uuid && !other.ext_uuid,
+            ext_render_model: self.ext_render_model && !other.ext_render_model,
+            ext_interaction_render_model: self.ext_interaction_render_model
+                && !other.ext_interaction_render_model,
             ext_hand_interaction: self.ext_hand_interaction && !other.ext_hand_interaction,
             ext_active_action_set_priority: self.ext_active_action_set_priority
                 && !other.ext_active_action_set_priority,
@@ -770,6 +932,15 @@ impl ExtensionSet {
             ext_user_presence: self.ext_user_presence && !other.ext_user_presence,
             ext_composition_layer_inverted_alpha: self.ext_composition_layer_inverted_alpha
                 && !other.ext_composition_layer_inverted_alpha,
+            ext_spatial_entity: self.ext_spatial_entity && !other.ext_spatial_entity,
+            ext_spatial_plane_tracking: self.ext_spatial_plane_tracking
+                && !other.ext_spatial_plane_tracking,
+            ext_spatial_marker_tracking: self.ext_spatial_marker_tracking
+                && !other.ext_spatial_marker_tracking,
+            ext_spatial_anchor: self.ext_spatial_anchor && !other.ext_spatial_anchor,
+            ext_spatial_persistence: self.ext_spatial_persistence && !other.ext_spatial_persistence,
+            ext_spatial_persistence_operations: self.ext_spatial_persistence_operations
+                && !other.ext_spatial_persistence_operations,
             fb_composition_layer_image_layout: self.fb_composition_layer_image_layout
                 && !other.fb_composition_layer_image_layout,
             fb_composition_layer_alpha_blend: self.fb_composition_layer_alpha_blend
@@ -844,6 +1015,7 @@ impl ExtensionSet {
             htc_passthrough: self.htc_passthrough && !other.htc_passthrough,
             htc_foveation: self.htc_foveation && !other.htc_foveation,
             htc_anchor: self.htc_anchor && !other.htc_anchor,
+            htc_body_tracking: self.htc_body_tracking && !other.htc_body_tracking,
             huawei_controller_interaction: self.huawei_controller_interaction
                 && !other.huawei_controller_interaction,
             #[cfg(target_os = "android")]
@@ -891,10 +1063,14 @@ impl ExtensionSet {
                 && !other.khr_composition_layer_equirect2,
             khr_binding_modification: self.khr_binding_modification
                 && !other.khr_binding_modification,
+            khr_extended_struct_name_lengths: self.khr_extended_struct_name_lengths
+                && !other.khr_extended_struct_name_lengths,
             khr_swapchain_usage_input_attachment_bit: self.khr_swapchain_usage_input_attachment_bit
                 && !other.khr_swapchain_usage_input_attachment_bit,
             khr_locate_spaces: self.khr_locate_spaces && !other.khr_locate_spaces,
             khr_maintenance1: self.khr_maintenance1 && !other.khr_maintenance1,
+            logitech_mx_ink_stylus_interaction: self.logitech_mx_ink_stylus_interaction
+                && !other.logitech_mx_ink_stylus_interaction,
             meta_foveation_eye_tracked: self.meta_foveation_eye_tracked
                 && !other.meta_foveation_eye_tracked,
             meta_local_dimming: self.meta_local_dimming && !other.meta_local_dimming,
@@ -905,7 +1081,11 @@ impl ExtensionSet {
                 && !other.meta_vulkan_swapchain_create_info,
             meta_performance_metrics: self.meta_performance_metrics
                 && !other.meta_performance_metrics,
+            meta_detached_controllers: self.meta_detached_controllers
+                && !other.meta_detached_controllers,
             meta_headset_id: self.meta_headset_id && !other.meta_headset_id,
+            meta_hand_tracking_microgestures: self.meta_hand_tracking_microgestures
+                && !other.meta_hand_tracking_microgestures,
             meta_recommended_layer_resolution: self.meta_recommended_layer_resolution
                 && !other.meta_recommended_layer_resolution,
             meta_passthrough_color_lut: self.meta_passthrough_color_lut
@@ -914,9 +1094,21 @@ impl ExtensionSet {
                 && !other.meta_spatial_entity_mesh,
             meta_automatic_layer_filter: self.meta_automatic_layer_filter
                 && !other.meta_automatic_layer_filter,
+            meta_body_tracking_full_body: self.meta_body_tracking_full_body
+                && !other.meta_body_tracking_full_body,
             meta_touch_controller_plus: self.meta_touch_controller_plus
                 && !other.meta_touch_controller_plus,
+            meta_passthrough_layer_resumed_event: self.meta_passthrough_layer_resumed_event
+                && !other.meta_passthrough_layer_resumed_event,
+            meta_spatial_entity_sharing: self.meta_spatial_entity_sharing
+                && !other.meta_spatial_entity_sharing,
             meta_environment_depth: self.meta_environment_depth && !other.meta_environment_depth,
+            meta_simultaneous_hands_and_controllers: self.meta_simultaneous_hands_and_controllers
+                && !other.meta_simultaneous_hands_and_controllers,
+            meta_colocation_discovery: self.meta_colocation_discovery
+                && !other.meta_colocation_discovery,
+            meta_spatial_entity_group_sharing: self.meta_spatial_entity_group_sharing
+                && !other.meta_spatial_entity_group_sharing,
             ml_ml2_controller_interaction: self.ml_ml2_controller_interaction
                 && !other.ml_ml2_controller_interaction,
             ml_frame_end_info: self.ml_frame_end_info && !other.ml_frame_end_info,
@@ -924,7 +1116,15 @@ impl ExtensionSet {
             ml_compat: self.ml_compat && !other.ml_compat,
             ml_marker_understanding: self.ml_marker_understanding && !other.ml_marker_understanding,
             ml_localization_map: self.ml_localization_map && !other.ml_localization_map,
+            ml_spatial_anchors: self.ml_spatial_anchors && !other.ml_spatial_anchors,
+            ml_spatial_anchors_storage: self.ml_spatial_anchors_storage
+                && !other.ml_spatial_anchors_storage,
             ml_user_calibration: self.ml_user_calibration && !other.ml_user_calibration,
+            ml_system_notifications: self.ml_system_notifications && !other.ml_system_notifications,
+            ml_world_mesh_detection: self.ml_world_mesh_detection && !other.ml_world_mesh_detection,
+            ml_facial_expression: self.ml_facial_expression && !other.ml_facial_expression,
+            ml_view_configuration_depth_range_change: self.ml_view_configuration_depth_range_change
+                && !other.ml_view_configuration_depth_range_change,
             mnd_headless: self.mnd_headless && !other.mnd_headless,
             mnd_swapchain_usage_input_attachment_bit: self.mnd_swapchain_usage_input_attachment_bit
                 && !other.mnd_swapchain_usage_input_attachment_bit,
@@ -999,6 +1199,15 @@ impl ExtensionSet {
                 && other.almalence_digital_lens_control,
             bd_controller_interaction: self.bd_controller_interaction
                 && other.bd_controller_interaction,
+            bd_body_tracking: self.bd_body_tracking && other.bd_body_tracking,
+            bd_spatial_sensing: self.bd_spatial_sensing && other.bd_spatial_sensing,
+            bd_spatial_anchor: self.bd_spatial_anchor && other.bd_spatial_anchor,
+            bd_spatial_anchor_sharing: self.bd_spatial_anchor_sharing
+                && other.bd_spatial_anchor_sharing,
+            bd_spatial_scene: self.bd_spatial_scene && other.bd_spatial_scene,
+            bd_spatial_mesh: self.bd_spatial_mesh && other.bd_spatial_mesh,
+            bd_future_progress: self.bd_future_progress && other.bd_future_progress,
+            bd_spatial_plane: self.bd_spatial_plane && other.bd_spatial_plane,
             epic_view_configuration_fov: self.epic_view_configuration_fov
                 && other.epic_view_configuration_fov,
             ext_performance_settings: self.ext_performance_settings
@@ -1023,7 +1232,11 @@ impl ExtensionSet {
             ext_hp_mixed_reality_controller: self.ext_hp_mixed_reality_controller
                 && other.ext_hp_mixed_reality_controller,
             ext_palm_pose: self.ext_palm_pose && other.ext_palm_pose,
+            ext_frame_synthesis: self.ext_frame_synthesis && other.ext_frame_synthesis,
             ext_uuid: self.ext_uuid && other.ext_uuid,
+            ext_render_model: self.ext_render_model && other.ext_render_model,
+            ext_interaction_render_model: self.ext_interaction_render_model
+                && other.ext_interaction_render_model,
             ext_hand_interaction: self.ext_hand_interaction && other.ext_hand_interaction,
             ext_active_action_set_priority: self.ext_active_action_set_priority
                 && other.ext_active_action_set_priority,
@@ -1035,6 +1248,15 @@ impl ExtensionSet {
             ext_user_presence: self.ext_user_presence && other.ext_user_presence,
             ext_composition_layer_inverted_alpha: self.ext_composition_layer_inverted_alpha
                 && other.ext_composition_layer_inverted_alpha,
+            ext_spatial_entity: self.ext_spatial_entity && other.ext_spatial_entity,
+            ext_spatial_plane_tracking: self.ext_spatial_plane_tracking
+                && other.ext_spatial_plane_tracking,
+            ext_spatial_marker_tracking: self.ext_spatial_marker_tracking
+                && other.ext_spatial_marker_tracking,
+            ext_spatial_anchor: self.ext_spatial_anchor && other.ext_spatial_anchor,
+            ext_spatial_persistence: self.ext_spatial_persistence && other.ext_spatial_persistence,
+            ext_spatial_persistence_operations: self.ext_spatial_persistence_operations
+                && other.ext_spatial_persistence_operations,
             fb_composition_layer_image_layout: self.fb_composition_layer_image_layout
                 && other.fb_composition_layer_image_layout,
             fb_composition_layer_alpha_blend: self.fb_composition_layer_alpha_blend
@@ -1109,6 +1331,7 @@ impl ExtensionSet {
             htc_passthrough: self.htc_passthrough && other.htc_passthrough,
             htc_foveation: self.htc_foveation && other.htc_foveation,
             htc_anchor: self.htc_anchor && other.htc_anchor,
+            htc_body_tracking: self.htc_body_tracking && other.htc_body_tracking,
             huawei_controller_interaction: self.huawei_controller_interaction
                 && other.huawei_controller_interaction,
             #[cfg(target_os = "android")]
@@ -1156,10 +1379,14 @@ impl ExtensionSet {
                 && other.khr_composition_layer_equirect2,
             khr_binding_modification: self.khr_binding_modification
                 && other.khr_binding_modification,
+            khr_extended_struct_name_lengths: self.khr_extended_struct_name_lengths
+                && other.khr_extended_struct_name_lengths,
             khr_swapchain_usage_input_attachment_bit: self.khr_swapchain_usage_input_attachment_bit
                 && other.khr_swapchain_usage_input_attachment_bit,
             khr_locate_spaces: self.khr_locate_spaces && other.khr_locate_spaces,
             khr_maintenance1: self.khr_maintenance1 && other.khr_maintenance1,
+            logitech_mx_ink_stylus_interaction: self.logitech_mx_ink_stylus_interaction
+                && other.logitech_mx_ink_stylus_interaction,
             meta_foveation_eye_tracked: self.meta_foveation_eye_tracked
                 && other.meta_foveation_eye_tracked,
             meta_local_dimming: self.meta_local_dimming && other.meta_local_dimming,
@@ -1170,7 +1397,11 @@ impl ExtensionSet {
                 && other.meta_vulkan_swapchain_create_info,
             meta_performance_metrics: self.meta_performance_metrics
                 && other.meta_performance_metrics,
+            meta_detached_controllers: self.meta_detached_controllers
+                && other.meta_detached_controllers,
             meta_headset_id: self.meta_headset_id && other.meta_headset_id,
+            meta_hand_tracking_microgestures: self.meta_hand_tracking_microgestures
+                && other.meta_hand_tracking_microgestures,
             meta_recommended_layer_resolution: self.meta_recommended_layer_resolution
                 && other.meta_recommended_layer_resolution,
             meta_passthrough_color_lut: self.meta_passthrough_color_lut
@@ -1179,9 +1410,21 @@ impl ExtensionSet {
                 && other.meta_spatial_entity_mesh,
             meta_automatic_layer_filter: self.meta_automatic_layer_filter
                 && other.meta_automatic_layer_filter,
+            meta_body_tracking_full_body: self.meta_body_tracking_full_body
+                && other.meta_body_tracking_full_body,
             meta_touch_controller_plus: self.meta_touch_controller_plus
                 && other.meta_touch_controller_plus,
+            meta_passthrough_layer_resumed_event: self.meta_passthrough_layer_resumed_event
+                && other.meta_passthrough_layer_resumed_event,
+            meta_spatial_entity_sharing: self.meta_spatial_entity_sharing
+                && other.meta_spatial_entity_sharing,
             meta_environment_depth: self.meta_environment_depth && other.meta_environment_depth,
+            meta_simultaneous_hands_and_controllers: self.meta_simultaneous_hands_and_controllers
+                && other.meta_simultaneous_hands_and_controllers,
+            meta_colocation_discovery: self.meta_colocation_discovery
+                && other.meta_colocation_discovery,
+            meta_spatial_entity_group_sharing: self.meta_spatial_entity_group_sharing
+                && other.meta_spatial_entity_group_sharing,
             ml_ml2_controller_interaction: self.ml_ml2_controller_interaction
                 && other.ml_ml2_controller_interaction,
             ml_frame_end_info: self.ml_frame_end_info && other.ml_frame_end_info,
@@ -1189,7 +1432,15 @@ impl ExtensionSet {
             ml_compat: self.ml_compat && other.ml_compat,
             ml_marker_understanding: self.ml_marker_understanding && other.ml_marker_understanding,
             ml_localization_map: self.ml_localization_map && other.ml_localization_map,
+            ml_spatial_anchors: self.ml_spatial_anchors && other.ml_spatial_anchors,
+            ml_spatial_anchors_storage: self.ml_spatial_anchors_storage
+                && other.ml_spatial_anchors_storage,
             ml_user_calibration: self.ml_user_calibration && other.ml_user_calibration,
+            ml_system_notifications: self.ml_system_notifications && other.ml_system_notifications,
+            ml_world_mesh_detection: self.ml_world_mesh_detection && other.ml_world_mesh_detection,
+            ml_facial_expression: self.ml_facial_expression && other.ml_facial_expression,
+            ml_view_configuration_depth_range_change: self.ml_view_configuration_depth_range_change
+                && other.ml_view_configuration_depth_range_change,
             mnd_headless: self.mnd_headless && other.mnd_headless,
             mnd_swapchain_usage_input_attachment_bit: self.mnd_swapchain_usage_input_attachment_bit
                 && other.mnd_swapchain_usage_input_attachment_bit,
@@ -1270,6 +1521,46 @@ impl ExtensionSet {
             }
         }
         {
+            if self.bd_body_tracking {
+                out.push(raw::BodyTrackingBD::NAME);
+            }
+        }
+        {
+            if self.bd_spatial_sensing {
+                out.push(raw::SpatialSensingBD::NAME);
+            }
+        }
+        {
+            if self.bd_spatial_anchor {
+                out.push(raw::SpatialAnchorBD::NAME);
+            }
+        }
+        {
+            if self.bd_spatial_anchor_sharing {
+                out.push(raw::SpatialAnchorSharingBD::NAME);
+            }
+        }
+        {
+            if self.bd_spatial_scene {
+                out.push(raw::SpatialSceneBD::NAME);
+            }
+        }
+        {
+            if self.bd_spatial_mesh {
+                out.push(raw::SpatialMeshBD::NAME);
+            }
+        }
+        {
+            if self.bd_future_progress {
+                out.push(raw::FutureProgressBD::NAME);
+            }
+        }
+        {
+            if self.bd_spatial_plane {
+                out.push(raw::SpatialPlaneBD::NAME);
+            }
+        }
+        {
             if self.epic_view_configuration_fov {
                 out.push(raw::ViewConfigurationFovEPIC::NAME);
             }
@@ -1341,8 +1632,23 @@ impl ExtensionSet {
             }
         }
         {
+            if self.ext_frame_synthesis {
+                out.push(raw::FrameSynthesisEXT::NAME);
+            }
+        }
+        {
             if self.ext_uuid {
                 out.push(raw::UuidEXT::NAME);
+            }
+        }
+        {
+            if self.ext_render_model {
+                out.push(raw::RenderModelEXT::NAME);
+            }
+        }
+        {
+            if self.ext_interaction_render_model {
+                out.push(raw::InteractionRenderModelEXT::NAME);
             }
         }
         {
@@ -1383,6 +1689,36 @@ impl ExtensionSet {
         {
             if self.ext_composition_layer_inverted_alpha {
                 out.push(raw::CompositionLayerInvertedAlphaEXT::NAME);
+            }
+        }
+        {
+            if self.ext_spatial_entity {
+                out.push(raw::SpatialEntityEXT::NAME);
+            }
+        }
+        {
+            if self.ext_spatial_plane_tracking {
+                out.push(raw::SpatialPlaneTrackingEXT::NAME);
+            }
+        }
+        {
+            if self.ext_spatial_marker_tracking {
+                out.push(raw::SpatialMarkerTrackingEXT::NAME);
+            }
+        }
+        {
+            if self.ext_spatial_anchor {
+                out.push(raw::SpatialAnchorEXT::NAME);
+            }
+        }
+        {
+            if self.ext_spatial_persistence {
+                out.push(raw::SpatialPersistenceEXT::NAME);
+            }
+        }
+        {
+            if self.ext_spatial_persistence_operations {
+                out.push(raw::SpatialPersistenceOperationsEXT::NAME);
             }
         }
         {
@@ -1633,6 +1969,11 @@ impl ExtensionSet {
             }
         }
         {
+            if self.htc_body_tracking {
+                out.push(raw::BodyTrackingHTC::NAME);
+            }
+        }
+        {
             if self.huawei_controller_interaction {
                 out.push(raw::ControllerInteractionHUAWEI::NAME);
             }
@@ -1761,6 +2102,11 @@ impl ExtensionSet {
             }
         }
         {
+            if self.khr_extended_struct_name_lengths {
+                out.push(raw::ExtendedStructNameLengthsKHR::NAME);
+            }
+        }
+        {
             if self.khr_swapchain_usage_input_attachment_bit {
                 out.push(raw::SwapchainUsageInputAttachmentBitKHR::NAME);
             }
@@ -1773,6 +2119,11 @@ impl ExtensionSet {
         {
             if self.khr_maintenance1 {
                 out.push(raw::Maintenance1KHR::NAME);
+            }
+        }
+        {
+            if self.logitech_mx_ink_stylus_interaction {
+                out.push(raw::MxInkStylusInteractionLOGITECH::NAME);
             }
         }
         {
@@ -1806,8 +2157,18 @@ impl ExtensionSet {
             }
         }
         {
+            if self.meta_detached_controllers {
+                out.push(raw::DetachedControllersMETA::NAME);
+            }
+        }
+        {
             if self.meta_headset_id {
                 out.push(raw::HeadsetIdMETA::NAME);
+            }
+        }
+        {
+            if self.meta_hand_tracking_microgestures {
+                out.push(raw::HandTrackingMicrogesturesMETA::NAME);
             }
         }
         {
@@ -1831,13 +2192,43 @@ impl ExtensionSet {
             }
         }
         {
+            if self.meta_body_tracking_full_body {
+                out.push(raw::BodyTrackingFullBodyMETA::NAME);
+            }
+        }
+        {
             if self.meta_touch_controller_plus {
                 out.push(raw::TouchControllerPlusMETA::NAME);
             }
         }
         {
+            if self.meta_passthrough_layer_resumed_event {
+                out.push(raw::PassthroughLayerResumedEventMETA::NAME);
+            }
+        }
+        {
+            if self.meta_spatial_entity_sharing {
+                out.push(raw::SpatialEntitySharingMETA::NAME);
+            }
+        }
+        {
             if self.meta_environment_depth {
                 out.push(raw::EnvironmentDepthMETA::NAME);
+            }
+        }
+        {
+            if self.meta_simultaneous_hands_and_controllers {
+                out.push(raw::SimultaneousHandsAndControllersMETA::NAME);
+            }
+        }
+        {
+            if self.meta_colocation_discovery {
+                out.push(raw::ColocationDiscoveryMETA::NAME);
+            }
+        }
+        {
+            if self.meta_spatial_entity_group_sharing {
+                out.push(raw::SpatialEntityGroupSharingMETA::NAME);
             }
         }
         {
@@ -1871,8 +2262,38 @@ impl ExtensionSet {
             }
         }
         {
+            if self.ml_spatial_anchors {
+                out.push(raw::SpatialAnchorsML::NAME);
+            }
+        }
+        {
+            if self.ml_spatial_anchors_storage {
+                out.push(raw::SpatialAnchorsStorageML::NAME);
+            }
+        }
+        {
             if self.ml_user_calibration {
                 out.push(raw::UserCalibrationML::NAME);
+            }
+        }
+        {
+            if self.ml_system_notifications {
+                out.push(raw::SystemNotificationsML::NAME);
+            }
+        }
+        {
+            if self.ml_world_mesh_detection {
+                out.push(raw::WorldMeshDetectionML::NAME);
+            }
+        }
+        {
+            if self.ml_facial_expression {
+                out.push(raw::FacialExpressionML::NAME);
+            }
+        }
+        {
+            if self.ml_view_configuration_depth_range_change {
+                out.push(raw::ViewConfigurationDepthRangeChangeML::NAME);
             }
         }
         {
@@ -2052,6 +2473,14 @@ impl ExtensionSet {
 pub struct InstanceExtensions {
     pub almalence_digital_lens_control: Option<raw::DigitalLensControlALMALENCE>,
     pub bd_controller_interaction: Option<raw::ControllerInteractionBD>,
+    pub bd_body_tracking: Option<raw::BodyTrackingBD>,
+    pub bd_spatial_sensing: Option<raw::SpatialSensingBD>,
+    pub bd_spatial_anchor: Option<raw::SpatialAnchorBD>,
+    pub bd_spatial_anchor_sharing: Option<raw::SpatialAnchorSharingBD>,
+    pub bd_spatial_scene: Option<raw::SpatialSceneBD>,
+    pub bd_spatial_mesh: Option<raw::SpatialMeshBD>,
+    pub bd_future_progress: Option<raw::FutureProgressBD>,
+    pub bd_spatial_plane: Option<raw::SpatialPlaneBD>,
     pub epic_view_configuration_fov: Option<raw::ViewConfigurationFovEPIC>,
     pub ext_performance_settings: Option<raw::PerformanceSettingsEXT>,
     pub ext_thermal_query: Option<raw::ThermalQueryEXT>,
@@ -2067,7 +2496,10 @@ pub struct InstanceExtensions {
     pub ext_samsung_odyssey_controller: Option<raw::SamsungOdysseyControllerEXT>,
     pub ext_hp_mixed_reality_controller: Option<raw::HpMixedRealityControllerEXT>,
     pub ext_palm_pose: Option<raw::PalmPoseEXT>,
+    pub ext_frame_synthesis: Option<raw::FrameSynthesisEXT>,
     pub ext_uuid: Option<raw::UuidEXT>,
+    pub ext_render_model: Option<raw::RenderModelEXT>,
+    pub ext_interaction_render_model: Option<raw::InteractionRenderModelEXT>,
     pub ext_hand_interaction: Option<raw::HandInteractionEXT>,
     pub ext_active_action_set_priority: Option<raw::ActiveActionSetPriorityEXT>,
     pub ext_local_floor: Option<raw::LocalFloorEXT>,
@@ -2076,6 +2508,12 @@ pub struct InstanceExtensions {
     pub ext_future: Option<raw::FutureEXT>,
     pub ext_user_presence: Option<raw::UserPresenceEXT>,
     pub ext_composition_layer_inverted_alpha: Option<raw::CompositionLayerInvertedAlphaEXT>,
+    pub ext_spatial_entity: Option<raw::SpatialEntityEXT>,
+    pub ext_spatial_plane_tracking: Option<raw::SpatialPlaneTrackingEXT>,
+    pub ext_spatial_marker_tracking: Option<raw::SpatialMarkerTrackingEXT>,
+    pub ext_spatial_anchor: Option<raw::SpatialAnchorEXT>,
+    pub ext_spatial_persistence: Option<raw::SpatialPersistenceEXT>,
+    pub ext_spatial_persistence_operations: Option<raw::SpatialPersistenceOperationsEXT>,
     pub fb_composition_layer_image_layout: Option<raw::CompositionLayerImageLayoutFB>,
     pub fb_composition_layer_alpha_blend: Option<raw::CompositionLayerAlphaBlendFB>,
     #[cfg(target_os = "android")]
@@ -2128,6 +2566,7 @@ pub struct InstanceExtensions {
     pub htc_passthrough: Option<raw::PassthroughHTC>,
     pub htc_foveation: Option<raw::FoveationHTC>,
     pub htc_anchor: Option<raw::AnchorHTC>,
+    pub htc_body_tracking: Option<raw::BodyTrackingHTC>,
     pub huawei_controller_interaction: Option<raw::ControllerInteractionHUAWEI>,
     #[cfg(target_os = "android")]
     pub khr_android_thread_settings: Option<raw::AndroidThreadSettingsKHR>,
@@ -2161,29 +2600,45 @@ pub struct InstanceExtensions {
     pub khr_vulkan_enable2: Option<raw::VulkanEnable2KHR>,
     pub khr_composition_layer_equirect2: Option<raw::CompositionLayerEquirect2KHR>,
     pub khr_binding_modification: Option<raw::BindingModificationKHR>,
+    pub khr_extended_struct_name_lengths: Option<raw::ExtendedStructNameLengthsKHR>,
     pub khr_swapchain_usage_input_attachment_bit: Option<raw::SwapchainUsageInputAttachmentBitKHR>,
     pub khr_locate_spaces: Option<raw::LocateSpacesKHR>,
     pub khr_maintenance1: Option<raw::Maintenance1KHR>,
+    pub logitech_mx_ink_stylus_interaction: Option<raw::MxInkStylusInteractionLOGITECH>,
     pub meta_foveation_eye_tracked: Option<raw::FoveationEyeTrackedMETA>,
     pub meta_local_dimming: Option<raw::LocalDimmingMETA>,
     pub meta_passthrough_preferences: Option<raw::PassthroughPreferencesMETA>,
     pub meta_virtual_keyboard: Option<raw::VirtualKeyboardMETA>,
     pub meta_vulkan_swapchain_create_info: Option<raw::VulkanSwapchainCreateInfoMETA>,
     pub meta_performance_metrics: Option<raw::PerformanceMetricsMETA>,
+    pub meta_detached_controllers: Option<raw::DetachedControllersMETA>,
     pub meta_headset_id: Option<raw::HeadsetIdMETA>,
+    pub meta_hand_tracking_microgestures: Option<raw::HandTrackingMicrogesturesMETA>,
     pub meta_recommended_layer_resolution: Option<raw::RecommendedLayerResolutionMETA>,
     pub meta_passthrough_color_lut: Option<raw::PassthroughColorLutMETA>,
     pub meta_spatial_entity_mesh: Option<raw::SpatialEntityMeshMETA>,
     pub meta_automatic_layer_filter: Option<raw::AutomaticLayerFilterMETA>,
+    pub meta_body_tracking_full_body: Option<raw::BodyTrackingFullBodyMETA>,
     pub meta_touch_controller_plus: Option<raw::TouchControllerPlusMETA>,
+    pub meta_passthrough_layer_resumed_event: Option<raw::PassthroughLayerResumedEventMETA>,
+    pub meta_spatial_entity_sharing: Option<raw::SpatialEntitySharingMETA>,
     pub meta_environment_depth: Option<raw::EnvironmentDepthMETA>,
+    pub meta_simultaneous_hands_and_controllers: Option<raw::SimultaneousHandsAndControllersMETA>,
+    pub meta_colocation_discovery: Option<raw::ColocationDiscoveryMETA>,
+    pub meta_spatial_entity_group_sharing: Option<raw::SpatialEntityGroupSharingMETA>,
     pub ml_ml2_controller_interaction: Option<raw::Ml2ControllerInteractionML>,
     pub ml_frame_end_info: Option<raw::FrameEndInfoML>,
     pub ml_global_dimmer: Option<raw::GlobalDimmerML>,
     pub ml_compat: Option<raw::CompatML>,
     pub ml_marker_understanding: Option<raw::MarkerUnderstandingML>,
     pub ml_localization_map: Option<raw::LocalizationMapML>,
+    pub ml_spatial_anchors: Option<raw::SpatialAnchorsML>,
+    pub ml_spatial_anchors_storage: Option<raw::SpatialAnchorsStorageML>,
     pub ml_user_calibration: Option<raw::UserCalibrationML>,
+    pub ml_system_notifications: Option<raw::SystemNotificationsML>,
+    pub ml_world_mesh_detection: Option<raw::WorldMeshDetectionML>,
+    pub ml_facial_expression: Option<raw::FacialExpressionML>,
+    pub ml_view_configuration_depth_range_change: Option<raw::ViewConfigurationDepthRangeChangeML>,
     pub mnd_headless: Option<raw::HeadlessMND>,
     pub mnd_swapchain_usage_input_attachment_bit: Option<raw::SwapchainUsageInputAttachmentBitMND>,
     pub msft_unbounded_reference_space: Option<raw::UnboundedReferenceSpaceMSFT>,
@@ -2241,6 +2696,46 @@ impl InstanceExtensions {
                 },
                 bd_controller_interaction: if required.bd_controller_interaction {
                     Some(raw::ControllerInteractionBD {})
+                } else {
+                    None
+                },
+                bd_body_tracking: if required.bd_body_tracking {
+                    Some(raw::BodyTrackingBD::load(entry, instance)?)
+                } else {
+                    None
+                },
+                bd_spatial_sensing: if required.bd_spatial_sensing {
+                    Some(raw::SpatialSensingBD::load(entry, instance)?)
+                } else {
+                    None
+                },
+                bd_spatial_anchor: if required.bd_spatial_anchor {
+                    Some(raw::SpatialAnchorBD::load(entry, instance)?)
+                } else {
+                    None
+                },
+                bd_spatial_anchor_sharing: if required.bd_spatial_anchor_sharing {
+                    Some(raw::SpatialAnchorSharingBD::load(entry, instance)?)
+                } else {
+                    None
+                },
+                bd_spatial_scene: if required.bd_spatial_scene {
+                    Some(raw::SpatialSceneBD::load(entry, instance)?)
+                } else {
+                    None
+                },
+                bd_spatial_mesh: if required.bd_spatial_mesh {
+                    Some(raw::SpatialMeshBD {})
+                } else {
+                    None
+                },
+                bd_future_progress: if required.bd_future_progress {
+                    Some(raw::FutureProgressBD {})
+                } else {
+                    None
+                },
+                bd_spatial_plane: if required.bd_spatial_plane {
+                    Some(raw::SpatialPlaneBD {})
                 } else {
                     None
                 },
@@ -2315,8 +2810,23 @@ impl InstanceExtensions {
                 } else {
                     None
                 },
+                ext_frame_synthesis: if required.ext_frame_synthesis {
+                    Some(raw::FrameSynthesisEXT {})
+                } else {
+                    None
+                },
                 ext_uuid: if required.ext_uuid {
                     Some(raw::UuidEXT {})
+                } else {
+                    None
+                },
+                ext_render_model: if required.ext_render_model {
+                    Some(raw::RenderModelEXT::load(entry, instance)?)
+                } else {
+                    None
+                },
+                ext_interaction_render_model: if required.ext_interaction_render_model {
+                    Some(raw::InteractionRenderModelEXT::load(entry, instance)?)
                 } else {
                     None
                 },
@@ -2359,6 +2869,36 @@ impl InstanceExtensions {
                     .ext_composition_layer_inverted_alpha
                 {
                     Some(raw::CompositionLayerInvertedAlphaEXT {})
+                } else {
+                    None
+                },
+                ext_spatial_entity: if required.ext_spatial_entity {
+                    Some(raw::SpatialEntityEXT::load(entry, instance)?)
+                } else {
+                    None
+                },
+                ext_spatial_plane_tracking: if required.ext_spatial_plane_tracking {
+                    Some(raw::SpatialPlaneTrackingEXT {})
+                } else {
+                    None
+                },
+                ext_spatial_marker_tracking: if required.ext_spatial_marker_tracking {
+                    Some(raw::SpatialMarkerTrackingEXT {})
+                } else {
+                    None
+                },
+                ext_spatial_anchor: if required.ext_spatial_anchor {
+                    Some(raw::SpatialAnchorEXT::load(entry, instance)?)
+                } else {
+                    None
+                },
+                ext_spatial_persistence: if required.ext_spatial_persistence {
+                    Some(raw::SpatialPersistenceEXT::load(entry, instance)?)
+                } else {
+                    None
+                },
+                ext_spatial_persistence_operations: if required.ext_spatial_persistence_operations {
+                    Some(raw::SpatialPersistenceOperationsEXT::load(entry, instance)?)
                 } else {
                     None
                 },
@@ -2618,6 +3158,11 @@ impl InstanceExtensions {
                 } else {
                     None
                 },
+                htc_body_tracking: if required.htc_body_tracking {
+                    Some(raw::BodyTrackingHTC::load(entry, instance)?)
+                } else {
+                    None
+                },
                 huawei_controller_interaction: if required.huawei_controller_interaction {
                     Some(raw::ControllerInteractionHUAWEI {})
                 } else {
@@ -2752,6 +3297,11 @@ impl InstanceExtensions {
                 } else {
                     None
                 },
+                khr_extended_struct_name_lengths: if required.khr_extended_struct_name_lengths {
+                    Some(raw::ExtendedStructNameLengthsKHR::load(entry, instance)?)
+                } else {
+                    None
+                },
                 khr_swapchain_usage_input_attachment_bit: if required
                     .khr_swapchain_usage_input_attachment_bit
                 {
@@ -2766,6 +3316,11 @@ impl InstanceExtensions {
                 },
                 khr_maintenance1: if required.khr_maintenance1 {
                     Some(raw::Maintenance1KHR {})
+                } else {
+                    None
+                },
+                logitech_mx_ink_stylus_interaction: if required.logitech_mx_ink_stylus_interaction {
+                    Some(raw::MxInkStylusInteractionLOGITECH {})
                 } else {
                     None
                 },
@@ -2799,8 +3354,18 @@ impl InstanceExtensions {
                 } else {
                     None
                 },
+                meta_detached_controllers: if required.meta_detached_controllers {
+                    Some(raw::DetachedControllersMETA {})
+                } else {
+                    None
+                },
                 meta_headset_id: if required.meta_headset_id {
                     Some(raw::HeadsetIdMETA {})
+                } else {
+                    None
+                },
+                meta_hand_tracking_microgestures: if required.meta_hand_tracking_microgestures {
+                    Some(raw::HandTrackingMicrogesturesMETA {})
                 } else {
                     None
                 },
@@ -2824,13 +3389,49 @@ impl InstanceExtensions {
                 } else {
                     None
                 },
+                meta_body_tracking_full_body: if required.meta_body_tracking_full_body {
+                    Some(raw::BodyTrackingFullBodyMETA {})
+                } else {
+                    None
+                },
                 meta_touch_controller_plus: if required.meta_touch_controller_plus {
                     Some(raw::TouchControllerPlusMETA {})
                 } else {
                     None
                 },
+                meta_passthrough_layer_resumed_event: if required
+                    .meta_passthrough_layer_resumed_event
+                {
+                    Some(raw::PassthroughLayerResumedEventMETA {})
+                } else {
+                    None
+                },
+                meta_spatial_entity_sharing: if required.meta_spatial_entity_sharing {
+                    Some(raw::SpatialEntitySharingMETA::load(entry, instance)?)
+                } else {
+                    None
+                },
                 meta_environment_depth: if required.meta_environment_depth {
                     Some(raw::EnvironmentDepthMETA::load(entry, instance)?)
+                } else {
+                    None
+                },
+                meta_simultaneous_hands_and_controllers: if required
+                    .meta_simultaneous_hands_and_controllers
+                {
+                    Some(raw::SimultaneousHandsAndControllersMETA::load(
+                        entry, instance,
+                    )?)
+                } else {
+                    None
+                },
+                meta_colocation_discovery: if required.meta_colocation_discovery {
+                    Some(raw::ColocationDiscoveryMETA::load(entry, instance)?)
+                } else {
+                    None
+                },
+                meta_spatial_entity_group_sharing: if required.meta_spatial_entity_group_sharing {
+                    Some(raw::SpatialEntityGroupSharingMETA {})
                 } else {
                     None
                 },
@@ -2864,8 +3465,40 @@ impl InstanceExtensions {
                 } else {
                     None
                 },
+                ml_spatial_anchors: if required.ml_spatial_anchors {
+                    Some(raw::SpatialAnchorsML::load(entry, instance)?)
+                } else {
+                    None
+                },
+                ml_spatial_anchors_storage: if required.ml_spatial_anchors_storage {
+                    Some(raw::SpatialAnchorsStorageML::load(entry, instance)?)
+                } else {
+                    None
+                },
                 ml_user_calibration: if required.ml_user_calibration {
                     Some(raw::UserCalibrationML::load(entry, instance)?)
+                } else {
+                    None
+                },
+                ml_system_notifications: if required.ml_system_notifications {
+                    Some(raw::SystemNotificationsML::load(entry, instance)?)
+                } else {
+                    None
+                },
+                ml_world_mesh_detection: if required.ml_world_mesh_detection {
+                    Some(raw::WorldMeshDetectionML::load(entry, instance)?)
+                } else {
+                    None
+                },
+                ml_facial_expression: if required.ml_facial_expression {
+                    Some(raw::FacialExpressionML::load(entry, instance)?)
+                } else {
+                    None
+                },
+                ml_view_configuration_depth_range_change: if required
+                    .ml_view_configuration_depth_range_change
+                {
+                    Some(raw::ViewConfigurationDepthRangeChangeML {})
                 } else {
                     None
                 },
@@ -3071,6 +3704,14 @@ pub enum Event<'a> {
     SpaceShareCompleteFB(SpaceShareCompleteFB<'a>),
     SpaceListSaveCompleteFB(SpaceListSaveCompleteFB<'a>),
     SceneCaptureCompleteFB(SceneCaptureCompleteFB<'a>),
+    StartColocationAdvertisementCompleteMETA(StartColocationAdvertisementCompleteMETA<'a>),
+    ColocationAdvertisementCompleteMETA(ColocationAdvertisementCompleteMETA<'a>),
+    StopColocationAdvertisementCompleteMETA(StopColocationAdvertisementCompleteMETA<'a>),
+    StartColocationDiscoveryCompleteMETA(StartColocationDiscoveryCompleteMETA<'a>),
+    ColocationDiscoveryResultMETA(ColocationDiscoveryResultMETA<'a>),
+    ColocationDiscoveryCompleteMETA(ColocationDiscoveryCompleteMETA<'a>),
+    StopColocationDiscoveryCompleteMETA(StopColocationDiscoveryCompleteMETA<'a>),
+    ShareSpacesCompleteMETA(ShareSpacesCompleteMETA<'a>),
     PassthroughStateChangedFB(PassthroughStateChangedFB<'a>),
     ViveTrackerConnectedHTCX(ViveTrackerConnectedHTCX<'a>),
     MarkerTrackingUpdateVARJO(MarkerTrackingUpdateVARJO<'a>),
@@ -3083,6 +3724,11 @@ pub enum Event<'a> {
     EyeCalibrationChangedML(EyeCalibrationChangedML<'a>),
     LocalizationChangedML(LocalizationChangedML<'a>),
     UserPresenceChangedEXT(UserPresenceChangedEXT<'a>),
+    SpatialDiscoveryRecommendedEXT(SpatialDiscoveryRecommendedEXT<'a>),
+    PassthroughLayerResumedMETA(PassthroughLayerResumedMETA<'a>),
+    InteractionRenderModelsChangedEXT,
+    SenseDataProviderStateChangedBD(SenseDataProviderStateChangedBD<'a>),
+    SenseDataUpdatedBD(SenseDataUpdatedBD<'a>),
     Unknown,
 }
 impl<'a> Event<'a> {
@@ -3172,6 +3818,53 @@ impl<'a> Event<'a> {
                     let typed = &*(raw as *const sys::EventDataSceneCaptureCompleteFB);
                     Event::SceneCaptureCompleteFB(SceneCaptureCompleteFB::new(typed))
                 }
+                sys::StructureType::EVENT_DATA_START_COLOCATION_ADVERTISEMENT_COMPLETE_META => {
+                    let typed =
+                        &*(raw as *const sys::EventDataStartColocationAdvertisementCompleteMETA);
+                    Event::StartColocationAdvertisementCompleteMETA(
+                        StartColocationAdvertisementCompleteMETA::new(typed),
+                    )
+                }
+                sys::StructureType::EVENT_DATA_COLOCATION_ADVERTISEMENT_COMPLETE_META => {
+                    let typed = &*(raw as *const sys::EventDataColocationAdvertisementCompleteMETA);
+                    Event::ColocationAdvertisementCompleteMETA(
+                        ColocationAdvertisementCompleteMETA::new(typed),
+                    )
+                }
+                sys::StructureType::EVENT_DATA_STOP_COLOCATION_ADVERTISEMENT_COMPLETE_META => {
+                    let typed =
+                        &*(raw as *const sys::EventDataStopColocationAdvertisementCompleteMETA);
+                    Event::StopColocationAdvertisementCompleteMETA(
+                        StopColocationAdvertisementCompleteMETA::new(typed),
+                    )
+                }
+                sys::StructureType::EVENT_DATA_START_COLOCATION_DISCOVERY_COMPLETE_META => {
+                    let typed =
+                        &*(raw as *const sys::EventDataStartColocationDiscoveryCompleteMETA);
+                    Event::StartColocationDiscoveryCompleteMETA(
+                        StartColocationDiscoveryCompleteMETA::new(typed),
+                    )
+                }
+                sys::StructureType::EVENT_DATA_COLOCATION_DISCOVERY_RESULT_META => {
+                    let typed = &*(raw as *const sys::EventDataColocationDiscoveryResultMETA);
+                    Event::ColocationDiscoveryResultMETA(ColocationDiscoveryResultMETA::new(typed))
+                }
+                sys::StructureType::EVENT_DATA_COLOCATION_DISCOVERY_COMPLETE_META => {
+                    let typed = &*(raw as *const sys::EventDataColocationDiscoveryCompleteMETA);
+                    Event::ColocationDiscoveryCompleteMETA(ColocationDiscoveryCompleteMETA::new(
+                        typed,
+                    ))
+                }
+                sys::StructureType::EVENT_DATA_STOP_COLOCATION_DISCOVERY_COMPLETE_META => {
+                    let typed = &*(raw as *const sys::EventDataStopColocationDiscoveryCompleteMETA);
+                    Event::StopColocationDiscoveryCompleteMETA(
+                        StopColocationDiscoveryCompleteMETA::new(typed),
+                    )
+                }
+                sys::StructureType::EVENT_DATA_SHARE_SPACES_COMPLETE_META => {
+                    let typed = &*(raw as *const sys::EventDataShareSpacesCompleteMETA);
+                    Event::ShareSpacesCompleteMETA(ShareSpacesCompleteMETA::new(typed))
+                }
                 sys::StructureType::EVENT_DATA_PASSTHROUGH_STATE_CHANGED_FB => {
                     let typed = &*(raw as *const sys::EventDataPassthroughStateChangedFB);
                     Event::PassthroughStateChangedFB(PassthroughStateChangedFB::new(typed))
@@ -3219,6 +3912,29 @@ impl<'a> Event<'a> {
                 sys::StructureType::EVENT_DATA_USER_PRESENCE_CHANGED_EXT => {
                     let typed = &*(raw as *const sys::EventDataUserPresenceChangedEXT);
                     Event::UserPresenceChangedEXT(UserPresenceChangedEXT::new(typed))
+                }
+                sys::StructureType::EVENT_DATA_SPATIAL_DISCOVERY_RECOMMENDED_EXT => {
+                    let typed = &*(raw as *const sys::EventDataSpatialDiscoveryRecommendedEXT);
+                    Event::SpatialDiscoveryRecommendedEXT(SpatialDiscoveryRecommendedEXT::new(
+                        typed,
+                    ))
+                }
+                sys::StructureType::EVENT_DATA_PASSTHROUGH_LAYER_RESUMED_META => {
+                    let typed = &*(raw as *const sys::EventDataPassthroughLayerResumedMETA);
+                    Event::PassthroughLayerResumedMETA(PassthroughLayerResumedMETA::new(typed))
+                }
+                sys::StructureType::EVENT_DATA_INTERACTION_RENDER_MODELS_CHANGED_EXT => {
+                    Event::InteractionRenderModelsChangedEXT
+                }
+                sys::StructureType::EVENT_DATA_SENSE_DATA_PROVIDER_STATE_CHANGED_BD => {
+                    let typed = &*(raw as *const sys::EventDataSenseDataProviderStateChangedBD);
+                    Event::SenseDataProviderStateChangedBD(SenseDataProviderStateChangedBD::new(
+                        typed,
+                    ))
+                }
+                sys::StructureType::EVENT_DATA_SENSE_DATA_UPDATED_BD => {
+                    let typed = &*(raw as *const sys::EventDataSenseDataUpdatedBD);
+                    Event::SenseDataUpdatedBD(SenseDataUpdatedBD::new(typed))
                 }
                 _ => Event::Unknown,
             }
@@ -3646,6 +4362,184 @@ impl<'a> SceneCaptureCompleteFB<'a> {
     }
 }
 #[derive(Copy, Clone)]
+pub struct StartColocationAdvertisementCompleteMETA<'a>(
+    &'a sys::EventDataStartColocationAdvertisementCompleteMETA,
+);
+impl<'a> StartColocationAdvertisementCompleteMETA<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataStartColocationAdvertisementCompleteMETA]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataStartColocationAdvertisementCompleteMETA) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn advertisement_request_id(self) -> AsyncRequestIdFB {
+        (self.0).advertisement_request_id
+    }
+    #[inline]
+    pub fn result(self) -> sys::Result {
+        (self.0).result
+    }
+    #[inline]
+    pub fn advertisement_uuid(self) -> Uuid {
+        (self.0).advertisement_uuid
+    }
+}
+#[derive(Copy, Clone)]
+pub struct ColocationAdvertisementCompleteMETA<'a>(
+    &'a sys::EventDataColocationAdvertisementCompleteMETA,
+);
+impl<'a> ColocationAdvertisementCompleteMETA<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataColocationAdvertisementCompleteMETA]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataColocationAdvertisementCompleteMETA) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn advertisement_request_id(self) -> AsyncRequestIdFB {
+        (self.0).advertisement_request_id
+    }
+    #[inline]
+    pub fn result(self) -> sys::Result {
+        (self.0).result
+    }
+}
+#[derive(Copy, Clone)]
+pub struct StopColocationAdvertisementCompleteMETA<'a>(
+    &'a sys::EventDataStopColocationAdvertisementCompleteMETA,
+);
+impl<'a> StopColocationAdvertisementCompleteMETA<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataStopColocationAdvertisementCompleteMETA]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataStopColocationAdvertisementCompleteMETA) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn request_id(self) -> AsyncRequestIdFB {
+        (self.0).request_id
+    }
+    #[inline]
+    pub fn result(self) -> sys::Result {
+        (self.0).result
+    }
+}
+#[derive(Copy, Clone)]
+pub struct StartColocationDiscoveryCompleteMETA<'a>(
+    &'a sys::EventDataStartColocationDiscoveryCompleteMETA,
+);
+impl<'a> StartColocationDiscoveryCompleteMETA<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataStartColocationDiscoveryCompleteMETA]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataStartColocationDiscoveryCompleteMETA) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn discovery_request_id(self) -> AsyncRequestIdFB {
+        (self.0).discovery_request_id
+    }
+    #[inline]
+    pub fn result(self) -> sys::Result {
+        (self.0).result
+    }
+}
+#[derive(Copy, Clone)]
+pub struct ColocationDiscoveryResultMETA<'a>(&'a sys::EventDataColocationDiscoveryResultMETA);
+impl<'a> ColocationDiscoveryResultMETA<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataColocationDiscoveryResultMETA]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataColocationDiscoveryResultMETA) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn discovery_request_id(self) -> AsyncRequestIdFB {
+        (self.0).discovery_request_id
+    }
+    #[inline]
+    pub fn advertisement_uuid(self) -> Uuid {
+        (self.0).advertisement_uuid
+    }
+    #[inline]
+    pub fn buffer(self) -> [u8; MAX_COLOCATION_DISCOVERY_BUFFER_SIZE_META] {
+        (self.0).buffer
+    }
+}
+#[derive(Copy, Clone)]
+pub struct ColocationDiscoveryCompleteMETA<'a>(&'a sys::EventDataColocationDiscoveryCompleteMETA);
+impl<'a> ColocationDiscoveryCompleteMETA<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataColocationDiscoveryCompleteMETA]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataColocationDiscoveryCompleteMETA) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn discovery_request_id(self) -> AsyncRequestIdFB {
+        (self.0).discovery_request_id
+    }
+    #[inline]
+    pub fn result(self) -> sys::Result {
+        (self.0).result
+    }
+}
+#[derive(Copy, Clone)]
+pub struct StopColocationDiscoveryCompleteMETA<'a>(
+    &'a sys::EventDataStopColocationDiscoveryCompleteMETA,
+);
+impl<'a> StopColocationDiscoveryCompleteMETA<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataStopColocationDiscoveryCompleteMETA]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataStopColocationDiscoveryCompleteMETA) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn request_id(self) -> AsyncRequestIdFB {
+        (self.0).request_id
+    }
+    #[inline]
+    pub fn result(self) -> sys::Result {
+        (self.0).result
+    }
+}
+#[derive(Copy, Clone)]
+pub struct ShareSpacesCompleteMETA<'a>(&'a sys::EventDataShareSpacesCompleteMETA);
+impl<'a> ShareSpacesCompleteMETA<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataShareSpacesCompleteMETA]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataShareSpacesCompleteMETA) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn request_id(self) -> AsyncRequestIdFB {
+        (self.0).request_id
+    }
+    #[inline]
+    pub fn result(self) -> sys::Result {
+        (self.0).result
+    }
+}
+#[derive(Copy, Clone)]
 pub struct PassthroughStateChangedFB<'a>(&'a sys::EventDataPassthroughStateChangedFB);
 impl<'a> PassthroughStateChangedFB<'a> {
     #[inline]
@@ -3875,6 +4769,88 @@ impl<'a> UserPresenceChangedEXT<'a> {
     #[inline]
     pub fn is_user_present(self) -> bool {
         (self.0).is_user_present.into()
+    }
+}
+#[derive(Copy, Clone)]
+pub struct SpatialDiscoveryRecommendedEXT<'a>(&'a sys::EventDataSpatialDiscoveryRecommendedEXT);
+impl<'a> SpatialDiscoveryRecommendedEXT<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataSpatialDiscoveryRecommendedEXT]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataSpatialDiscoveryRecommendedEXT) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn spatial_context(self) -> sys::SpatialContextEXT {
+        (self.0).spatial_context
+    }
+}
+#[derive(Copy, Clone)]
+pub struct PassthroughLayerResumedMETA<'a>(&'a sys::EventDataPassthroughLayerResumedMETA);
+impl<'a> PassthroughLayerResumedMETA<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataPassthroughLayerResumedMETA]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataPassthroughLayerResumedMETA) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn layer(self) -> sys::PassthroughLayerFB {
+        (self.0).layer
+    }
+}
+#[derive(Copy, Clone)]
+pub struct InteractionRenderModelsChangedEXT<'a>(
+    &'a sys::EventDataInteractionRenderModelsChangedEXT,
+);
+impl<'a> InteractionRenderModelsChangedEXT<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataInteractionRenderModelsChangedEXT]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataInteractionRenderModelsChangedEXT) -> Self {
+        Self(inner)
+    }
+}
+#[derive(Copy, Clone)]
+pub struct SenseDataProviderStateChangedBD<'a>(&'a sys::EventDataSenseDataProviderStateChangedBD);
+impl<'a> SenseDataProviderStateChangedBD<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataSenseDataProviderStateChangedBD]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataSenseDataProviderStateChangedBD) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn provider(self) -> sys::SenseDataProviderBD {
+        (self.0).provider
+    }
+    #[inline]
+    pub fn new_state(self) -> SenseDataProviderStateBD {
+        (self.0).new_state
+    }
+}
+#[derive(Copy, Clone)]
+pub struct SenseDataUpdatedBD<'a>(&'a sys::EventDataSenseDataUpdatedBD);
+impl<'a> SenseDataUpdatedBD<'a> {
+    #[inline]
+    #[doc = r" # Safety"]
+    #[doc = r" `inner` must be valid event data according to the OpenXR spec. Refer to"]
+    #[doc = "[sys::EventDataSenseDataUpdatedBD]"]
+    #[doc = r" for more information."]
+    pub unsafe fn new(inner: &'a sys::EventDataSenseDataUpdatedBD) -> Self {
+        Self(inner)
+    }
+    #[inline]
+    pub fn provider(self) -> sys::SenseDataProviderBD {
+        (self.0).provider
     }
 }
 pub mod raw {
@@ -4169,6 +5145,267 @@ pub mod raw {
         pub const NAME: &'static [u8] = sys::BD_CONTROLLER_INTERACTION_EXTENSION_NAME;
     }
     #[derive(Copy, Clone)]
+    pub struct BodyTrackingBD {
+        pub create_body_tracker: pfn::CreateBodyTrackerBD,
+        pub destroy_body_tracker: pfn::DestroyBodyTrackerBD,
+        pub locate_body_joints: pfn::LocateBodyJointsBD,
+    }
+    impl BodyTrackingBD {
+        pub const VERSION: u32 = sys::BD_body_tracking_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::BD_BODY_TRACKING_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    create_body_tracker: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateBodyTrackerBD")?,
+                    ),
+                    destroy_body_tracker: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroyBodyTrackerBD")?,
+                    ),
+                    locate_body_joints: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrLocateBodyJointsBD")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialSensingBD {
+        pub enumerate_spatial_entity_component_types: pfn::EnumerateSpatialEntityComponentTypesBD,
+        pub get_spatial_entity_uuid: pfn::GetSpatialEntityUuidBD,
+        pub get_spatial_entity_component_data: pfn::GetSpatialEntityComponentDataBD,
+        pub create_sense_data_provider: pfn::CreateSenseDataProviderBD,
+        pub start_sense_data_provider_async: pfn::StartSenseDataProviderAsyncBD,
+        pub start_sense_data_provider_complete: pfn::StartSenseDataProviderCompleteBD,
+        pub get_sense_data_provider_state: pfn::GetSenseDataProviderStateBD,
+        pub query_sense_data_async: pfn::QuerySenseDataAsyncBD,
+        pub query_sense_data_complete: pfn::QuerySenseDataCompleteBD,
+        pub destroy_sense_data_snapshot: pfn::DestroySenseDataSnapshotBD,
+        pub get_queried_sense_data: pfn::GetQueriedSenseDataBD,
+        pub stop_sense_data_provider: pfn::StopSenseDataProviderBD,
+        pub destroy_sense_data_provider: pfn::DestroySenseDataProviderBD,
+        pub create_spatial_entity_anchor: pfn::CreateSpatialEntityAnchorBD,
+        pub destroy_anchor: pfn::DestroyAnchorBD,
+        pub get_anchor_uuid: pfn::GetAnchorUuidBD,
+        pub create_anchor_space: pfn::CreateAnchorSpaceBD,
+    }
+    impl SpatialSensingBD {
+        pub const VERSION: u32 = sys::BD_spatial_sensing_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::BD_SPATIAL_SENSING_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    enumerate_spatial_entity_component_types: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrEnumerateSpatialEntityComponentTypesBD",
+                        )?,
+                    ),
+                    get_spatial_entity_uuid: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetSpatialEntityUuidBD")?,
+                    ),
+                    get_spatial_entity_component_data: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrGetSpatialEntityComponentDataBD",
+                        )?,
+                    ),
+                    create_sense_data_provider: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateSenseDataProviderBD")?,
+                    ),
+                    start_sense_data_provider_async: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrStartSenseDataProviderAsyncBD")?,
+                    ),
+                    start_sense_data_provider_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrStartSenseDataProviderCompleteBD",
+                        )?,
+                    ),
+                    get_sense_data_provider_state: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetSenseDataProviderStateBD")?,
+                    ),
+                    query_sense_data_async: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrQuerySenseDataAsyncBD")?,
+                    ),
+                    query_sense_data_complete: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrQuerySenseDataCompleteBD")?,
+                    ),
+                    destroy_sense_data_snapshot: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroySenseDataSnapshotBD")?,
+                    ),
+                    get_queried_sense_data: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetQueriedSenseDataBD")?,
+                    ),
+                    stop_sense_data_provider: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrStopSenseDataProviderBD")?,
+                    ),
+                    destroy_sense_data_provider: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroySenseDataProviderBD")?,
+                    ),
+                    create_spatial_entity_anchor: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateSpatialEntityAnchorBD")?,
+                    ),
+                    destroy_anchor: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroyAnchorBD")?,
+                    ),
+                    get_anchor_uuid: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetAnchorUuidBD")?,
+                    ),
+                    create_anchor_space: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateAnchorSpaceBD")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialAnchorBD {
+        pub create_spatial_anchor_async: pfn::CreateSpatialAnchorAsyncBD,
+        pub create_spatial_anchor_complete: pfn::CreateSpatialAnchorCompleteBD,
+        pub persist_spatial_anchor_async: pfn::PersistSpatialAnchorAsyncBD,
+        pub persist_spatial_anchor_complete: pfn::PersistSpatialAnchorCompleteBD,
+        pub unpersist_spatial_anchor_async: pfn::UnpersistSpatialAnchorAsyncBD,
+        pub unpersist_spatial_anchor_complete: pfn::UnpersistSpatialAnchorCompleteBD,
+    }
+    impl SpatialAnchorBD {
+        pub const VERSION: u32 = sys::BD_spatial_anchor_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::BD_SPATIAL_ANCHOR_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    create_spatial_anchor_async: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateSpatialAnchorAsyncBD")?,
+                    ),
+                    create_spatial_anchor_complete: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrCreateSpatialAnchorCompleteBD")?,
+                    ),
+                    persist_spatial_anchor_async: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrPersistSpatialAnchorAsyncBD")?,
+                    ),
+                    persist_spatial_anchor_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrPersistSpatialAnchorCompleteBD",
+                        )?,
+                    ),
+                    unpersist_spatial_anchor_async: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrUnpersistSpatialAnchorAsyncBD")?,
+                    ),
+                    unpersist_spatial_anchor_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrUnpersistSpatialAnchorCompleteBD",
+                        )?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialAnchorSharingBD {
+        pub share_spatial_anchor_async: pfn::ShareSpatialAnchorAsyncBD,
+        pub share_spatial_anchor_complete: pfn::ShareSpatialAnchorCompleteBD,
+        pub download_shared_spatial_anchor_async: pfn::DownloadSharedSpatialAnchorAsyncBD,
+        pub download_shared_spatial_anchor_complete: pfn::DownloadSharedSpatialAnchorCompleteBD,
+    }
+    impl SpatialAnchorSharingBD {
+        pub const VERSION: u32 = sys::BD_spatial_anchor_sharing_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::BD_SPATIAL_ANCHOR_SHARING_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    share_spatial_anchor_async: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrShareSpatialAnchorAsyncBD")?,
+                    ),
+                    share_spatial_anchor_complete: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrShareSpatialAnchorCompleteBD")?,
+                    ),
+                    download_shared_spatial_anchor_async: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrDownloadSharedSpatialAnchorAsyncBD",
+                        )?,
+                    ),
+                    download_shared_spatial_anchor_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrDownloadSharedSpatialAnchorCompleteBD",
+                        )?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialSceneBD {
+        pub capture_scene_async: pfn::CaptureSceneAsyncBD,
+        pub capture_scene_complete: pfn::CaptureSceneCompleteBD,
+    }
+    impl SpatialSceneBD {
+        pub const VERSION: u32 = sys::BD_spatial_scene_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::BD_SPATIAL_SCENE_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    capture_scene_async: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCaptureSceneAsyncBD")?,
+                    ),
+                    capture_scene_complete: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCaptureSceneCompleteBD")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialMeshBD {}
+    impl SpatialMeshBD {
+        pub const VERSION: u32 = sys::BD_spatial_mesh_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::BD_SPATIAL_MESH_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct FutureProgressBD {}
+    impl FutureProgressBD {
+        pub const VERSION: u32 = sys::BD_future_progress_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::BD_FUTURE_PROGRESS_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialPlaneBD {}
+    impl SpatialPlaneBD {
+        pub const VERSION: u32 = sys::BD_spatial_plane_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::BD_SPATIAL_PLANE_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
     pub struct ViewConfigurationFovEPIC {}
     impl ViewConfigurationFovEPIC {
         pub const VERSION: u32 = sys::EPIC_view_configuration_fov_SPEC_VERSION;
@@ -4401,10 +5638,112 @@ pub mod raw {
         pub const NAME: &'static [u8] = sys::EXT_PALM_POSE_EXTENSION_NAME;
     }
     #[derive(Copy, Clone)]
+    pub struct FrameSynthesisEXT {}
+    impl FrameSynthesisEXT {
+        pub const VERSION: u32 = sys::EXT_frame_synthesis_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::EXT_FRAME_SYNTHESIS_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
     pub struct UuidEXT {}
     impl UuidEXT {
         pub const VERSION: u32 = sys::EXT_uuid_SPEC_VERSION;
         pub const NAME: &'static [u8] = sys::EXT_UUID_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct RenderModelEXT {
+        pub create_render_model: pfn::CreateRenderModelEXT,
+        pub destroy_render_model: pfn::DestroyRenderModelEXT,
+        pub get_render_model_properties: pfn::GetRenderModelPropertiesEXT,
+        pub create_render_model_space: pfn::CreateRenderModelSpaceEXT,
+        pub create_render_model_asset: pfn::CreateRenderModelAssetEXT,
+        pub destroy_render_model_asset: pfn::DestroyRenderModelAssetEXT,
+        pub get_render_model_asset_data: pfn::GetRenderModelAssetDataEXT,
+        pub get_render_model_asset_properties: pfn::GetRenderModelAssetPropertiesEXT,
+        pub get_render_model_state: pfn::GetRenderModelStateEXT,
+    }
+    impl RenderModelEXT {
+        pub const VERSION: u32 = sys::EXT_render_model_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::EXT_RENDER_MODEL_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    create_render_model: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateRenderModelEXT")?,
+                    ),
+                    destroy_render_model: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroyRenderModelEXT")?,
+                    ),
+                    get_render_model_properties: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetRenderModelPropertiesEXT")?,
+                    ),
+                    create_render_model_space: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateRenderModelSpaceEXT")?,
+                    ),
+                    create_render_model_asset: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateRenderModelAssetEXT")?,
+                    ),
+                    destroy_render_model_asset: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroyRenderModelAssetEXT")?,
+                    ),
+                    get_render_model_asset_data: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetRenderModelAssetDataEXT")?,
+                    ),
+                    get_render_model_asset_properties: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrGetRenderModelAssetPropertiesEXT",
+                        )?,
+                    ),
+                    get_render_model_state: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetRenderModelStateEXT")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct InteractionRenderModelEXT {
+        pub enumerate_interaction_render_model_ids: pfn::EnumerateInteractionRenderModelIdsEXT,
+        pub enumerate_render_model_subaction_paths: pfn::EnumerateRenderModelSubactionPathsEXT,
+        pub get_render_model_pose_top_level_user_path: pfn::GetRenderModelPoseTopLevelUserPathEXT,
+    }
+    impl InteractionRenderModelEXT {
+        pub const VERSION: u32 = sys::EXT_interaction_render_model_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::EXT_INTERACTION_RENDER_MODEL_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    enumerate_interaction_render_model_ids: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrEnumerateInteractionRenderModelIdsEXT",
+                        )?,
+                    ),
+                    enumerate_render_model_subaction_paths: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrEnumerateRenderModelSubactionPathsEXT",
+                        )?,
+                    ),
+                    get_render_model_pose_top_level_user_path: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrGetRenderModelPoseTopLevelUserPathEXT",
+                        )?,
+                    ),
+                })
+            }
+        }
     }
     #[derive(Copy, Clone)]
     pub struct HandInteractionEXT {}
@@ -4509,6 +5848,255 @@ pub mod raw {
     impl CompositionLayerInvertedAlphaEXT {
         pub const VERSION: u32 = sys::EXT_composition_layer_inverted_alpha_SPEC_VERSION;
         pub const NAME: &'static [u8] = sys::EXT_COMPOSITION_LAYER_INVERTED_ALPHA_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialEntityEXT {
+        pub enumerate_spatial_capabilities: pfn::EnumerateSpatialCapabilitiesEXT,
+        pub enumerate_spatial_capability_component_types:
+            pfn::EnumerateSpatialCapabilityComponentTypesEXT,
+        pub enumerate_spatial_capability_features: pfn::EnumerateSpatialCapabilityFeaturesEXT,
+        pub create_spatial_context_async: pfn::CreateSpatialContextAsyncEXT,
+        pub create_spatial_context_complete: pfn::CreateSpatialContextCompleteEXT,
+        pub destroy_spatial_context: pfn::DestroySpatialContextEXT,
+        pub create_spatial_discovery_snapshot_async: pfn::CreateSpatialDiscoverySnapshotAsyncEXT,
+        pub create_spatial_discovery_snapshot_complete:
+            pfn::CreateSpatialDiscoverySnapshotCompleteEXT,
+        pub query_spatial_component_data: pfn::QuerySpatialComponentDataEXT,
+        pub destroy_spatial_snapshot: pfn::DestroySpatialSnapshotEXT,
+        pub create_spatial_entity_from_id: pfn::CreateSpatialEntityFromIdEXT,
+        pub destroy_spatial_entity: pfn::DestroySpatialEntityEXT,
+        pub create_spatial_update_snapshot: pfn::CreateSpatialUpdateSnapshotEXT,
+        pub get_spatial_buffer_string: pfn::GetSpatialBufferStringEXT,
+        pub get_spatial_buffer_uint8: pfn::GetSpatialBufferUint8EXT,
+        pub get_spatial_buffer_uint16: pfn::GetSpatialBufferUint16EXT,
+        pub get_spatial_buffer_uint32: pfn::GetSpatialBufferUint32EXT,
+        pub get_spatial_buffer_float: pfn::GetSpatialBufferFloatEXT,
+        pub get_spatial_buffer_vector2f: pfn::GetSpatialBufferVector2fEXT,
+        pub get_spatial_buffer_vector3f: pfn::GetSpatialBufferVector3fEXT,
+    }
+    impl SpatialEntityEXT {
+        pub const VERSION: u32 = sys::EXT_spatial_entity_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::EXT_SPATIAL_ENTITY_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    enumerate_spatial_capabilities: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrEnumerateSpatialCapabilitiesEXT",
+                        )?,
+                    ),
+                    enumerate_spatial_capability_component_types: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrEnumerateSpatialCapabilityComponentTypesEXT",
+                        )?,
+                    ),
+                    enumerate_spatial_capability_features: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrEnumerateSpatialCapabilityFeaturesEXT",
+                        )?,
+                    ),
+                    create_spatial_context_async: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrCreateSpatialContextAsyncEXT")?,
+                    ),
+                    create_spatial_context_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrCreateSpatialContextCompleteEXT",
+                        )?,
+                    ),
+                    destroy_spatial_context: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroySpatialContextEXT")?,
+                    ),
+                    create_spatial_discovery_snapshot_async: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrCreateSpatialDiscoverySnapshotAsyncEXT",
+                        )?,
+                    ),
+                    create_spatial_discovery_snapshot_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrCreateSpatialDiscoverySnapshotCompleteEXT",
+                        )?,
+                    ),
+                    query_spatial_component_data: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrQuerySpatialComponentDataEXT")?,
+                    ),
+                    destroy_spatial_snapshot: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroySpatialSnapshotEXT")?,
+                    ),
+                    create_spatial_entity_from_id: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrCreateSpatialEntityFromIdEXT")?,
+                    ),
+                    destroy_spatial_entity: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroySpatialEntityEXT")?,
+                    ),
+                    create_spatial_update_snapshot: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrCreateSpatialUpdateSnapshotEXT",
+                        )?,
+                    ),
+                    get_spatial_buffer_string: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetSpatialBufferStringEXT")?,
+                    ),
+                    get_spatial_buffer_uint8: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetSpatialBufferUint8EXT")?,
+                    ),
+                    get_spatial_buffer_uint16: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetSpatialBufferUint16EXT")?,
+                    ),
+                    get_spatial_buffer_uint32: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetSpatialBufferUint32EXT")?,
+                    ),
+                    get_spatial_buffer_float: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetSpatialBufferFloatEXT")?,
+                    ),
+                    get_spatial_buffer_vector2f: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetSpatialBufferVector2fEXT")?,
+                    ),
+                    get_spatial_buffer_vector3f: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetSpatialBufferVector3fEXT")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialPlaneTrackingEXT {}
+    impl SpatialPlaneTrackingEXT {
+        pub const VERSION: u32 = sys::EXT_spatial_plane_tracking_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::EXT_SPATIAL_PLANE_TRACKING_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialMarkerTrackingEXT {}
+    impl SpatialMarkerTrackingEXT {
+        pub const VERSION: u32 = sys::EXT_spatial_marker_tracking_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::EXT_SPATIAL_MARKER_TRACKING_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialAnchorEXT {
+        pub create_spatial_anchor: pfn::CreateSpatialAnchorEXT,
+    }
+    impl SpatialAnchorEXT {
+        pub const VERSION: u32 = sys::EXT_spatial_anchor_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::EXT_SPATIAL_ANCHOR_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    create_spatial_anchor: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateSpatialAnchorEXT")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialPersistenceEXT {
+        pub enumerate_spatial_persistence_scopes: pfn::EnumerateSpatialPersistenceScopesEXT,
+        pub create_spatial_persistence_context_async: pfn::CreateSpatialPersistenceContextAsyncEXT,
+        pub create_spatial_persistence_context_complete:
+            pfn::CreateSpatialPersistenceContextCompleteEXT,
+        pub destroy_spatial_persistence_context: pfn::DestroySpatialPersistenceContextEXT,
+    }
+    impl SpatialPersistenceEXT {
+        pub const VERSION: u32 = sys::EXT_spatial_persistence_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::EXT_SPATIAL_PERSISTENCE_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    enumerate_spatial_persistence_scopes: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrEnumerateSpatialPersistenceScopesEXT",
+                        )?,
+                    ),
+                    create_spatial_persistence_context_async: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrCreateSpatialPersistenceContextAsyncEXT",
+                        )?,
+                    ),
+                    create_spatial_persistence_context_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrCreateSpatialPersistenceContextCompleteEXT",
+                        )?,
+                    ),
+                    destroy_spatial_persistence_context: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrDestroySpatialPersistenceContextEXT",
+                        )?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialPersistenceOperationsEXT {
+        pub persist_spatial_entity_async: pfn::PersistSpatialEntityAsyncEXT,
+        pub persist_spatial_entity_complete: pfn::PersistSpatialEntityCompleteEXT,
+        pub unpersist_spatial_entity_async: pfn::UnpersistSpatialEntityAsyncEXT,
+        pub unpersist_spatial_entity_complete: pfn::UnpersistSpatialEntityCompleteEXT,
+    }
+    impl SpatialPersistenceOperationsEXT {
+        pub const VERSION: u32 = sys::EXT_spatial_persistence_operations_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::EXT_SPATIAL_PERSISTENCE_OPERATIONS_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    persist_spatial_entity_async: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrPersistSpatialEntityAsyncEXT")?,
+                    ),
+                    persist_spatial_entity_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrPersistSpatialEntityCompleteEXT",
+                        )?,
+                    ),
+                    unpersist_spatial_entity_async: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrUnpersistSpatialEntityAsyncEXT",
+                        )?,
+                    ),
+                    unpersist_spatial_entity_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrUnpersistSpatialEntityCompleteEXT",
+                        )?,
+                    ),
+                })
+            }
+        }
     }
     #[derive(Copy, Clone)]
     pub struct CompositionLayerImageLayoutFB {}
@@ -5484,6 +7072,40 @@ pub mod raw {
         }
     }
     #[derive(Copy, Clone)]
+    pub struct BodyTrackingHTC {
+        pub create_body_tracker: pfn::CreateBodyTrackerHTC,
+        pub destroy_body_tracker: pfn::DestroyBodyTrackerHTC,
+        pub locate_body_joints: pfn::LocateBodyJointsHTC,
+        pub get_body_skeleton: pfn::GetBodySkeletonHTC,
+    }
+    impl BodyTrackingHTC {
+        pub const VERSION: u32 = sys::HTC_body_tracking_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::HTC_BODY_TRACKING_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    create_body_tracker: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateBodyTrackerHTC")?,
+                    ),
+                    destroy_body_tracker: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroyBodyTrackerHTC")?,
+                    ),
+                    locate_body_joints: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrLocateBodyJointsHTC")?,
+                    ),
+                    get_body_skeleton: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetBodySkeletonHTC")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
     pub struct ControllerInteractionHUAWEI {}
     impl ControllerInteractionHUAWEI {
         pub const VERSION: u32 = sys::HUAWEI_controller_interaction_SPEC_VERSION;
@@ -5924,6 +7546,28 @@ pub mod raw {
         pub const NAME: &'static [u8] = sys::KHR_BINDING_MODIFICATION_EXTENSION_NAME;
     }
     #[derive(Copy, Clone)]
+    pub struct ExtendedStructNameLengthsKHR {
+        pub structure_type_to_string2: pfn::StructureTypeToString2KHR,
+    }
+    impl ExtendedStructNameLengthsKHR {
+        pub const VERSION: u32 = sys::KHR_extended_struct_name_lengths_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::KHR_EXTENDED_STRUCT_NAME_LENGTHS_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    structure_type_to_string2: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrStructureTypeToString2KHR")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
     pub struct SwapchainUsageInputAttachmentBitKHR {}
     impl SwapchainUsageInputAttachmentBitKHR {
         pub const VERSION: u32 = sys::KHR_swapchain_usage_input_attachment_bit_SPEC_VERSION;
@@ -5957,6 +7601,12 @@ pub mod raw {
     impl Maintenance1KHR {
         pub const VERSION: u32 = sys::KHR_maintenance1_SPEC_VERSION;
         pub const NAME: &'static [u8] = sys::KHR_MAINTENANCE1_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct MxInkStylusInteractionLOGITECH {}
+    impl MxInkStylusInteractionLOGITECH {
+        pub const VERSION: u32 = sys::LOGITECH_mx_ink_stylus_interaction_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::LOGITECH_MX_INK_STYLUS_INTERACTION_EXTENSION_NAME;
     }
     #[derive(Copy, Clone)]
     pub struct FoveationEyeTrackedMETA {
@@ -6151,10 +7801,22 @@ pub mod raw {
         }
     }
     #[derive(Copy, Clone)]
+    pub struct DetachedControllersMETA {}
+    impl DetachedControllersMETA {
+        pub const VERSION: u32 = sys::META_detached_controllers_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::META_DETACHED_CONTROLLERS_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
     pub struct HeadsetIdMETA {}
     impl HeadsetIdMETA {
         pub const VERSION: u32 = sys::META_headset_id_SPEC_VERSION;
         pub const NAME: &'static [u8] = sys::META_HEADSET_ID_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct HandTrackingMicrogesturesMETA {}
+    impl HandTrackingMicrogesturesMETA {
+        pub const VERSION: u32 = sys::META_hand_tracking_microgestures_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::META_HAND_TRACKING_MICROGESTURES_EXTENSION_NAME;
     }
     #[derive(Copy, Clone)]
     pub struct RecommendedLayerResolutionMETA {
@@ -6245,10 +7907,44 @@ pub mod raw {
         pub const NAME: &'static [u8] = sys::META_AUTOMATIC_LAYER_FILTER_EXTENSION_NAME;
     }
     #[derive(Copy, Clone)]
+    pub struct BodyTrackingFullBodyMETA {}
+    impl BodyTrackingFullBodyMETA {
+        pub const VERSION: u32 = sys::META_body_tracking_full_body_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::META_BODY_TRACKING_FULL_BODY_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
     pub struct TouchControllerPlusMETA {}
     impl TouchControllerPlusMETA {
         pub const VERSION: u32 = sys::META_touch_controller_plus_SPEC_VERSION;
         pub const NAME: &'static [u8] = sys::META_TOUCH_CONTROLLER_PLUS_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct PassthroughLayerResumedEventMETA {}
+    impl PassthroughLayerResumedEventMETA {
+        pub const VERSION: u32 = sys::META_passthrough_layer_resumed_event_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::META_PASSTHROUGH_LAYER_RESUMED_EVENT_EXTENSION_NAME;
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialEntitySharingMETA {
+        pub share_spaces: pfn::ShareSpacesMETA,
+    }
+    impl SpatialEntitySharingMETA {
+        pub const VERSION: u32 = sys::META_spatial_entity_sharing_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::META_SPATIAL_ENTITY_SHARING_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    share_spaces: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrShareSpacesMETA")?,
+                    ),
+                })
+            }
+        }
     }
     #[derive(Copy, Clone)]
     pub struct EnvironmentDepthMETA {
@@ -6338,6 +8034,87 @@ pub mod raw {
                 })
             }
         }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SimultaneousHandsAndControllersMETA {
+        pub resume_simultaneous_hands_and_controllers_tracking:
+            pfn::ResumeSimultaneousHandsAndControllersTrackingMETA,
+        pub pause_simultaneous_hands_and_controllers_tracking:
+            pfn::PauseSimultaneousHandsAndControllersTrackingMETA,
+    }
+    impl SimultaneousHandsAndControllersMETA {
+        pub const VERSION: u32 = sys::META_simultaneous_hands_and_controllers_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::META_SIMULTANEOUS_HANDS_AND_CONTROLLERS_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    resume_simultaneous_hands_and_controllers_tracking: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrResumeSimultaneousHandsAndControllersTrackingMETA",
+                        )?,
+                    ),
+                    pause_simultaneous_hands_and_controllers_tracking: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrPauseSimultaneousHandsAndControllersTrackingMETA",
+                        )?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct ColocationDiscoveryMETA {
+        pub start_colocation_discovery: pfn::StartColocationDiscoveryMETA,
+        pub stop_colocation_discovery: pfn::StopColocationDiscoveryMETA,
+        pub start_colocation_advertisement: pfn::StartColocationAdvertisementMETA,
+        pub stop_colocation_advertisement: pfn::StopColocationAdvertisementMETA,
+    }
+    impl ColocationDiscoveryMETA {
+        pub const VERSION: u32 = sys::META_colocation_discovery_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::META_COLOCATION_DISCOVERY_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    start_colocation_discovery: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrStartColocationDiscoveryMETA")?,
+                    ),
+                    stop_colocation_discovery: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrStopColocationDiscoveryMETA")?,
+                    ),
+                    start_colocation_advertisement: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrStartColocationAdvertisementMETA",
+                        )?,
+                    ),
+                    stop_colocation_advertisement: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrStopColocationAdvertisementMETA",
+                        )?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialEntityGroupSharingMETA {}
+    impl SpatialEntityGroupSharingMETA {
+        pub const VERSION: u32 = sys::META_spatial_entity_group_sharing_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::META_SPATIAL_ENTITY_GROUP_SHARING_EXTENSION_NAME;
     }
     #[derive(Copy, Clone)]
     pub struct Ml2ControllerInteractionML {}
@@ -6497,6 +8274,116 @@ pub mod raw {
         }
     }
     #[derive(Copy, Clone)]
+    pub struct SpatialAnchorsML {
+        pub create_spatial_anchors_async: pfn::CreateSpatialAnchorsAsyncML,
+        pub create_spatial_anchors_complete: pfn::CreateSpatialAnchorsCompleteML,
+        pub get_spatial_anchor_state: pfn::GetSpatialAnchorStateML,
+    }
+    impl SpatialAnchorsML {
+        pub const VERSION: u32 = sys::ML_spatial_anchors_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::ML_SPATIAL_ANCHORS_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    create_spatial_anchors_async: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateSpatialAnchorsAsyncML")?,
+                    ),
+                    create_spatial_anchors_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrCreateSpatialAnchorsCompleteML",
+                        )?,
+                    ),
+                    get_spatial_anchor_state: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrGetSpatialAnchorStateML")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SpatialAnchorsStorageML {
+        pub create_spatial_anchors_storage: pfn::CreateSpatialAnchorsStorageML,
+        pub destroy_spatial_anchors_storage: pfn::DestroySpatialAnchorsStorageML,
+        pub query_spatial_anchors_async: pfn::QuerySpatialAnchorsAsyncML,
+        pub query_spatial_anchors_complete: pfn::QuerySpatialAnchorsCompleteML,
+        pub publish_spatial_anchors_async: pfn::PublishSpatialAnchorsAsyncML,
+        pub publish_spatial_anchors_complete: pfn::PublishSpatialAnchorsCompleteML,
+        pub delete_spatial_anchors_async: pfn::DeleteSpatialAnchorsAsyncML,
+        pub delete_spatial_anchors_complete: pfn::DeleteSpatialAnchorsCompleteML,
+        pub update_spatial_anchors_expiration_async: pfn::UpdateSpatialAnchorsExpirationAsyncML,
+        pub update_spatial_anchors_expiration_complete:
+            pfn::UpdateSpatialAnchorsExpirationCompleteML,
+    }
+    impl SpatialAnchorsStorageML {
+        pub const VERSION: u32 = sys::ML_spatial_anchors_storage_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::ML_SPATIAL_ANCHORS_STORAGE_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    create_spatial_anchors_storage: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrCreateSpatialAnchorsStorageML")?,
+                    ),
+                    destroy_spatial_anchors_storage: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrDestroySpatialAnchorsStorageML",
+                        )?,
+                    ),
+                    query_spatial_anchors_async: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrQuerySpatialAnchorsAsyncML")?,
+                    ),
+                    query_spatial_anchors_complete: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrQuerySpatialAnchorsCompleteML")?,
+                    ),
+                    publish_spatial_anchors_async: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrPublishSpatialAnchorsAsyncML")?,
+                    ),
+                    publish_spatial_anchors_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrPublishSpatialAnchorsCompleteML",
+                        )?,
+                    ),
+                    delete_spatial_anchors_async: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDeleteSpatialAnchorsAsyncML")?,
+                    ),
+                    delete_spatial_anchors_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrDeleteSpatialAnchorsCompleteML",
+                        )?,
+                    ),
+                    update_spatial_anchors_expiration_async: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrUpdateSpatialAnchorsExpirationAsyncML",
+                        )?,
+                    ),
+                    update_spatial_anchors_expiration_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrUpdateSpatialAnchorsExpirationCompleteML",
+                        )?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
     pub struct UserCalibrationML {
         pub enable_user_calibration_events: pfn::EnableUserCalibrationEventsML,
     }
@@ -6518,6 +8405,136 @@ pub mod raw {
                 })
             }
         }
+    }
+    #[derive(Copy, Clone)]
+    pub struct SystemNotificationsML {
+        pub set_system_notifications: pfn::SetSystemNotificationsML,
+    }
+    impl SystemNotificationsML {
+        pub const VERSION: u32 = sys::ML_system_notifications_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::ML_SYSTEM_NOTIFICATIONS_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    set_system_notifications: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrSetSystemNotificationsML")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct WorldMeshDetectionML {
+        pub create_world_mesh_detector: pfn::CreateWorldMeshDetectorML,
+        pub destroy_world_mesh_detector: pfn::DestroyWorldMeshDetectorML,
+        pub request_world_mesh_state_async: pfn::RequestWorldMeshStateAsyncML,
+        pub request_world_mesh_state_complete: pfn::RequestWorldMeshStateCompleteML,
+        pub get_world_mesh_buffer_recommend_size: pfn::GetWorldMeshBufferRecommendSizeML,
+        pub allocate_world_mesh_buffer: pfn::AllocateWorldMeshBufferML,
+        pub free_world_mesh_buffer: pfn::FreeWorldMeshBufferML,
+        pub request_world_mesh_async: pfn::RequestWorldMeshAsyncML,
+        pub request_world_mesh_complete: pfn::RequestWorldMeshCompleteML,
+    }
+    impl WorldMeshDetectionML {
+        pub const VERSION: u32 = sys::ML_world_mesh_detection_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::ML_WORLD_MESH_DETECTION_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    create_world_mesh_detector: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrCreateWorldMeshDetectorML")?,
+                    ),
+                    destroy_world_mesh_detector: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrDestroyWorldMeshDetectorML")?,
+                    ),
+                    request_world_mesh_state_async: mem::transmute(
+                        entry
+                            .get_instance_proc_addr(instance, c"xrRequestWorldMeshStateAsyncML")?,
+                    ),
+                    request_world_mesh_state_complete: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrRequestWorldMeshStateCompleteML",
+                        )?,
+                    ),
+                    get_world_mesh_buffer_recommend_size: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrGetWorldMeshBufferRecommendSizeML",
+                        )?,
+                    ),
+                    allocate_world_mesh_buffer: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrAllocateWorldMeshBufferML")?,
+                    ),
+                    free_world_mesh_buffer: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrFreeWorldMeshBufferML")?,
+                    ),
+                    request_world_mesh_async: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrRequestWorldMeshAsyncML")?,
+                    ),
+                    request_world_mesh_complete: mem::transmute(
+                        entry.get_instance_proc_addr(instance, c"xrRequestWorldMeshCompleteML")?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct FacialExpressionML {
+        pub create_facial_expression_client: pfn::CreateFacialExpressionClientML,
+        pub destroy_facial_expression_client: pfn::DestroyFacialExpressionClientML,
+        pub get_facial_expression_blend_shape_properties:
+            pfn::GetFacialExpressionBlendShapePropertiesML,
+    }
+    impl FacialExpressionML {
+        pub const VERSION: u32 = sys::ML_facial_expression_SPEC_VERSION;
+        pub const NAME: &'static [u8] = sys::ML_FACIAL_EXPRESSION_EXTENSION_NAME;
+        #[doc = r" Load the extension's function pointer table"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" `instance` must be a valid instance handle."]
+        pub unsafe fn load(entry: &Entry, instance: sys::Instance) -> Result<Self> {
+            unsafe {
+                Ok(Self {
+                    create_facial_expression_client: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrCreateFacialExpressionClientML",
+                        )?,
+                    ),
+                    destroy_facial_expression_client: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrDestroyFacialExpressionClientML",
+                        )?,
+                    ),
+                    get_facial_expression_blend_shape_properties: mem::transmute(
+                        entry.get_instance_proc_addr(
+                            instance,
+                            c"xrGetFacialExpressionBlendShapePropertiesML",
+                        )?,
+                    ),
+                })
+            }
+        }
+    }
+    #[derive(Copy, Clone)]
+    pub struct ViewConfigurationDepthRangeChangeML {}
+    impl ViewConfigurationDepthRangeChangeML {
+        pub const VERSION: u32 = sys::ML_view_configuration_depth_range_change_SPEC_VERSION;
+        pub const NAME: &'static [u8] =
+            sys::ML_VIEW_CONFIGURATION_DEPTH_RANGE_CHANGE_EXTENSION_NAME;
     }
     #[derive(Copy, Clone)]
     pub struct HeadlessMND {}
@@ -8922,6 +10939,71 @@ pub(crate) mod builder {
         }
     }
     #[repr(transparent)]
+    pub struct ShareSpacesRecipientBase<'a> {
+        _inner: sys::ShareSpacesRecipientBaseHeaderMETA,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct ShareSpacesRecipientGroupsMETA<'a> {
+        inner: sys::ShareSpacesRecipientGroupsMETA,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> ShareSpacesRecipientGroupsMETA<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::ShareSpacesRecipientGroupsMETA {
+                    ty: sys::StructureType::SHARE_SPACES_RECIPIENT_GROUPS_META,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::ShareSpacesRecipientGroupsMETA) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::ShareSpacesRecipientGroupsMETA {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::ShareSpacesRecipientGroupsMETA {
+            &self.inner
+        }
+        #[inline]
+        pub fn groups(mut self, value: &'a [Uuid]) -> Self {
+            self.inner.groups = value.as_ptr() as *const _ as _;
+            self.inner.group_count = value.len() as u32;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for ShareSpacesRecipientGroupsMETA<'a> {
+        type Target = ShareSpacesRecipientBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for ShareSpacesRecipientGroupsMETA<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[repr(transparent)]
     pub struct FutureCompletionBase<'a> {
         _inner: sys::FutureCompletionBaseHeaderEXT,
         _marker: PhantomData<&'a ()>,
@@ -8981,6 +11063,1485 @@ pub(crate) mod builder {
     }
     #[allow(clippy::needless_lifetimes)]
     impl<'a> Default for FutureCompletionEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct CreateSpatialContextCompletionEXT<'a> {
+        inner: sys::CreateSpatialContextCompletionEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> CreateSpatialContextCompletionEXT<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::CreateSpatialContextCompletionEXT {
+                    ty: sys::StructureType::CREATE_SPATIAL_CONTEXT_COMPLETION_EXT,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::CreateSpatialContextCompletionEXT) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::CreateSpatialContextCompletionEXT {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::CreateSpatialContextCompletionEXT {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn spatial_context(mut self, value: &'a SpatialContextEXT) -> Self {
+            self.inner.spatial_context = value.as_raw();
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for CreateSpatialContextCompletionEXT<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for CreateSpatialContextCompletionEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct CreateSpatialDiscoverySnapshotCompletionEXT<'a> {
+        inner: sys::CreateSpatialDiscoverySnapshotCompletionEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> CreateSpatialDiscoverySnapshotCompletionEXT<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::CreateSpatialDiscoverySnapshotCompletionEXT {
+                    ty: sys::StructureType::CREATE_SPATIAL_DISCOVERY_SNAPSHOT_COMPLETION_EXT,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::CreateSpatialDiscoverySnapshotCompletionEXT) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::CreateSpatialDiscoverySnapshotCompletionEXT {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::CreateSpatialDiscoverySnapshotCompletionEXT {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn snapshot(mut self, value: &'a SpatialSnapshotEXT) -> Self {
+            self.inner.snapshot = value.as_raw();
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for CreateSpatialDiscoverySnapshotCompletionEXT<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for CreateSpatialDiscoverySnapshotCompletionEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct CreateSpatialPersistenceContextCompletionEXT<'a> {
+        inner: sys::CreateSpatialPersistenceContextCompletionEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> CreateSpatialPersistenceContextCompletionEXT<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::CreateSpatialPersistenceContextCompletionEXT {
+                    ty: sys::StructureType::CREATE_SPATIAL_PERSISTENCE_CONTEXT_COMPLETION_EXT,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::CreateSpatialPersistenceContextCompletionEXT) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::CreateSpatialPersistenceContextCompletionEXT {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::CreateSpatialPersistenceContextCompletionEXT {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn create_result(mut self, value: SpatialPersistenceContextResultEXT) -> Self {
+            self.inner.create_result = value;
+            self
+        }
+        #[inline]
+        pub fn persistence_context(mut self, value: &'a SpatialPersistenceContextEXT) -> Self {
+            self.inner.persistence_context = value.as_raw();
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for CreateSpatialPersistenceContextCompletionEXT<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for CreateSpatialPersistenceContextCompletionEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct PersistSpatialEntityCompletionEXT<'a> {
+        inner: sys::PersistSpatialEntityCompletionEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> PersistSpatialEntityCompletionEXT<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::PersistSpatialEntityCompletionEXT {
+                    ty: sys::StructureType::PERSIST_SPATIAL_ENTITY_COMPLETION_EXT,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::PersistSpatialEntityCompletionEXT) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::PersistSpatialEntityCompletionEXT {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::PersistSpatialEntityCompletionEXT {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn persist_result(mut self, value: SpatialPersistenceContextResultEXT) -> Self {
+            self.inner.persist_result = value;
+            self
+        }
+        #[inline]
+        pub fn persist_uuid(mut self, value: Uuid) -> Self {
+            self.inner.persist_uuid = value.inner;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for PersistSpatialEntityCompletionEXT<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for PersistSpatialEntityCompletionEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct UnpersistSpatialEntityCompletionEXT<'a> {
+        inner: sys::UnpersistSpatialEntityCompletionEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> UnpersistSpatialEntityCompletionEXT<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::UnpersistSpatialEntityCompletionEXT {
+                    ty: sys::StructureType::UNPERSIST_SPATIAL_ENTITY_COMPLETION_EXT,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::UnpersistSpatialEntityCompletionEXT) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::UnpersistSpatialEntityCompletionEXT {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::UnpersistSpatialEntityCompletionEXT {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn unpersist_result(mut self, value: SpatialPersistenceContextResultEXT) -> Self {
+            self.inner.unpersist_result = value;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for UnpersistSpatialEntityCompletionEXT<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for UnpersistSpatialEntityCompletionEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct CreateSpatialAnchorsCompletionML<'a> {
+        inner: sys::CreateSpatialAnchorsCompletionML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> CreateSpatialAnchorsCompletionML<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::CreateSpatialAnchorsCompletionML {
+                    ty: sys::StructureType::CREATE_SPATIAL_ANCHORS_COMPLETION_ML,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::CreateSpatialAnchorsCompletionML) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::CreateSpatialAnchorsCompletionML {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::CreateSpatialAnchorsCompletionML {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn spaces(mut self, value: &'a [Space]) -> Self {
+            self.inner.spaces = value.as_ptr() as *const _ as _;
+            self.inner.space_count = value.len() as u32;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for CreateSpatialAnchorsCompletionML<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for CreateSpatialAnchorsCompletionML<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialAnchorsQueryCompletionML<'a> {
+        inner: sys::SpatialAnchorsQueryCompletionML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialAnchorsQueryCompletionML<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialAnchorsQueryCompletionML {
+                    ty: sys::StructureType::SPATIAL_ANCHORS_QUERY_COMPLETION_ML,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialAnchorsQueryCompletionML) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialAnchorsQueryCompletionML {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialAnchorsQueryCompletionML {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn uuid_count_output(mut self, value: u32) -> Self {
+            self.inner.uuid_count_output = value;
+            self
+        }
+        #[inline]
+        pub fn uuids(mut self, value: &'a [UuidEXT]) -> Self {
+            self.inner.uuids = value.as_ptr() as *const _ as _;
+            self.inner.uuid_capacity_input = value.len() as u32;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialAnchorsQueryCompletionML<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialAnchorsQueryCompletionML<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialAnchorsPublishCompletionML<'a> {
+        inner: sys::SpatialAnchorsPublishCompletionML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialAnchorsPublishCompletionML<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialAnchorsPublishCompletionML {
+                    ty: sys::StructureType::SPATIAL_ANCHORS_PUBLISH_COMPLETION_ML,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialAnchorsPublishCompletionML) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialAnchorsPublishCompletionML {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialAnchorsPublishCompletionML {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn uuids(mut self, value: &'a [UuidEXT]) -> Self {
+            self.inner.uuids = value.as_ptr() as *const _ as _;
+            self.inner.uuid_count = value.len() as u32;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialAnchorsPublishCompletionML<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialAnchorsPublishCompletionML<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialAnchorsDeleteCompletionML<'a> {
+        inner: sys::SpatialAnchorsDeleteCompletionML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialAnchorsDeleteCompletionML<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialAnchorsDeleteCompletionML {
+                    ty: sys::StructureType::SPATIAL_ANCHORS_DELETE_COMPLETION_ML,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialAnchorsDeleteCompletionML) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialAnchorsDeleteCompletionML {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialAnchorsDeleteCompletionML {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialAnchorsDeleteCompletionML<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialAnchorsDeleteCompletionML<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialAnchorsUpdateExpirationCompletionML<'a> {
+        inner: sys::SpatialAnchorsUpdateExpirationCompletionML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialAnchorsUpdateExpirationCompletionML<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialAnchorsUpdateExpirationCompletionML {
+                    ty: sys::StructureType::SPATIAL_ANCHORS_UPDATE_EXPIRATION_COMPLETION_ML,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialAnchorsUpdateExpirationCompletionML) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialAnchorsUpdateExpirationCompletionML {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialAnchorsUpdateExpirationCompletionML {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialAnchorsUpdateExpirationCompletionML<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialAnchorsUpdateExpirationCompletionML<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct WorldMeshStateRequestCompletionML<'a> {
+        inner: sys::WorldMeshStateRequestCompletionML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> WorldMeshStateRequestCompletionML<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::WorldMeshStateRequestCompletionML {
+                    ty: sys::StructureType::WORLD_MESH_STATE_REQUEST_COMPLETION_ML,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::WorldMeshStateRequestCompletionML) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::WorldMeshStateRequestCompletionML {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::WorldMeshStateRequestCompletionML {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn timestamp(mut self, value: Time) -> Self {
+            self.inner.timestamp = value;
+            self
+        }
+        #[inline]
+        pub fn mesh_block_state_count_output(mut self, value: u32) -> Self {
+            self.inner.mesh_block_state_count_output = value;
+            self
+        }
+        #[inline]
+        pub fn mesh_block_states(mut self, value: &'a [WorldMeshBlockStateML<'a>]) -> Self {
+            self.inner.mesh_block_states = value.as_ptr() as *const _ as _;
+            self.inner.mesh_block_state_capacity_input = value.len() as u32;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for WorldMeshStateRequestCompletionML<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for WorldMeshStateRequestCompletionML<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct WorldMeshRequestCompletionML<'a> {
+        inner: sys::WorldMeshRequestCompletionML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> WorldMeshRequestCompletionML<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::WorldMeshRequestCompletionML {
+                    ty: sys::StructureType::WORLD_MESH_REQUEST_COMPLETION_ML,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::WorldMeshRequestCompletionML) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::WorldMeshRequestCompletionML {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::WorldMeshRequestCompletionML {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn blocks(mut self, value: &'a [WorldMeshBlockML<'a>]) -> Self {
+            self.inner.blocks = value.as_ptr() as *const _ as _;
+            self.inner.block_count = value.len() as u32;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for WorldMeshRequestCompletionML<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for WorldMeshRequestCompletionML<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SenseDataQueryCompletionBD<'a> {
+        inner: sys::SenseDataQueryCompletionBD,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SenseDataQueryCompletionBD<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SenseDataQueryCompletionBD {
+                    ty: sys::StructureType::SENSE_DATA_QUERY_COMPLETION_BD,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SenseDataQueryCompletionBD) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SenseDataQueryCompletionBD {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SenseDataQueryCompletionBD {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn snapshot(mut self, value: &'a SenseDataSnapshotBD) -> Self {
+            self.inner.snapshot = value.as_raw();
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SenseDataQueryCompletionBD<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SenseDataQueryCompletionBD<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialAnchorCreateCompletionBD<'a> {
+        inner: sys::SpatialAnchorCreateCompletionBD,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialAnchorCreateCompletionBD<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialAnchorCreateCompletionBD {
+                    ty: sys::StructureType::SPATIAL_ANCHOR_CREATE_COMPLETION_BD,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialAnchorCreateCompletionBD) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialAnchorCreateCompletionBD {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialAnchorCreateCompletionBD {
+            &self.inner
+        }
+        #[inline]
+        pub fn future_result(mut self, value: sys::Result) -> Self {
+            self.inner.future_result = value;
+            self
+        }
+        #[inline]
+        pub fn anchor(mut self, value: &'a AnchorBD) -> Self {
+            self.inner.anchor = value.as_raw();
+            self
+        }
+        #[inline]
+        pub fn uuid(mut self, value: UuidEXT) -> Self {
+            self.inner.uuid = value;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialAnchorCreateCompletionBD<'a> {
+        type Target = FutureCompletionBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialAnchorCreateCompletionBD<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[repr(transparent)]
+    pub struct SpatialCapabilityConfigurationBase<'a> {
+        _inner: sys::SpatialCapabilityConfigurationBaseHeaderEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialCapabilityConfigurationPlaneTrackingEXT<'a> {
+        inner: sys::SpatialCapabilityConfigurationPlaneTrackingEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialCapabilityConfigurationPlaneTrackingEXT<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialCapabilityConfigurationPlaneTrackingEXT {
+                    ty: sys::StructureType::SPATIAL_CAPABILITY_CONFIGURATION_PLANE_TRACKING_EXT,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialCapabilityConfigurationPlaneTrackingEXT) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialCapabilityConfigurationPlaneTrackingEXT {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialCapabilityConfigurationPlaneTrackingEXT {
+            &self.inner
+        }
+        #[inline]
+        pub fn capability(mut self, value: SpatialCapabilityEXT) -> Self {
+            self.inner.capability = value;
+            self
+        }
+        #[inline]
+        pub fn enabled_components(mut self, value: &'a [SpatialComponentTypeEXT]) -> Self {
+            self.inner.enabled_components = value.as_ptr() as *const _ as _;
+            self.inner.enabled_component_count = value.len() as u32;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialCapabilityConfigurationPlaneTrackingEXT<'a> {
+        type Target = SpatialCapabilityConfigurationBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialCapabilityConfigurationPlaneTrackingEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialCapabilityConfigurationArucoMarkerEXT<'a> {
+        inner: sys::SpatialCapabilityConfigurationArucoMarkerEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialCapabilityConfigurationArucoMarkerEXT<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialCapabilityConfigurationArucoMarkerEXT {
+                    ty: sys::StructureType::SPATIAL_CAPABILITY_CONFIGURATION_ARUCO_MARKER_EXT,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialCapabilityConfigurationArucoMarkerEXT) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialCapabilityConfigurationArucoMarkerEXT {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialCapabilityConfigurationArucoMarkerEXT {
+            &self.inner
+        }
+        #[inline]
+        pub fn capability(mut self, value: SpatialCapabilityEXT) -> Self {
+            self.inner.capability = value;
+            self
+        }
+        #[inline]
+        pub fn enabled_components(mut self, value: &'a [SpatialComponentTypeEXT]) -> Self {
+            self.inner.enabled_components = value.as_ptr() as *const _ as _;
+            self.inner.enabled_component_count = value.len() as u32;
+            self
+        }
+        #[inline]
+        pub fn ar_uco_dict(mut self, value: SpatialMarkerArucoDictEXT) -> Self {
+            self.inner.ar_uco_dict = value;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialCapabilityConfigurationArucoMarkerEXT<'a> {
+        type Target = SpatialCapabilityConfigurationBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialCapabilityConfigurationArucoMarkerEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialCapabilityConfigurationAprilTagEXT<'a> {
+        inner: sys::SpatialCapabilityConfigurationAprilTagEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialCapabilityConfigurationAprilTagEXT<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialCapabilityConfigurationAprilTagEXT {
+                    ty: sys::StructureType::SPATIAL_CAPABILITY_CONFIGURATION_APRIL_TAG_EXT,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialCapabilityConfigurationAprilTagEXT) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialCapabilityConfigurationAprilTagEXT {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialCapabilityConfigurationAprilTagEXT {
+            &self.inner
+        }
+        #[inline]
+        pub fn capability(mut self, value: SpatialCapabilityEXT) -> Self {
+            self.inner.capability = value;
+            self
+        }
+        #[inline]
+        pub fn enabled_components(mut self, value: &'a [SpatialComponentTypeEXT]) -> Self {
+            self.inner.enabled_components = value.as_ptr() as *const _ as _;
+            self.inner.enabled_component_count = value.len() as u32;
+            self
+        }
+        #[inline]
+        pub fn april_dict(mut self, value: SpatialMarkerAprilTagDictEXT) -> Self {
+            self.inner.april_dict = value;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialCapabilityConfigurationAprilTagEXT<'a> {
+        type Target = SpatialCapabilityConfigurationBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialCapabilityConfigurationAprilTagEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialCapabilityConfigurationQrCodeEXT<'a> {
+        inner: sys::SpatialCapabilityConfigurationQrCodeEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialCapabilityConfigurationQrCodeEXT<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialCapabilityConfigurationQrCodeEXT {
+                    ty: sys::StructureType::SPATIAL_CAPABILITY_CONFIGURATION_QR_CODE_EXT,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialCapabilityConfigurationQrCodeEXT) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialCapabilityConfigurationQrCodeEXT {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialCapabilityConfigurationQrCodeEXT {
+            &self.inner
+        }
+        #[inline]
+        pub fn capability(mut self, value: SpatialCapabilityEXT) -> Self {
+            self.inner.capability = value;
+            self
+        }
+        #[inline]
+        pub fn enabled_components(mut self, value: &'a [SpatialComponentTypeEXT]) -> Self {
+            self.inner.enabled_components = value.as_ptr() as *const _ as _;
+            self.inner.enabled_component_count = value.len() as u32;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialCapabilityConfigurationQrCodeEXT<'a> {
+        type Target = SpatialCapabilityConfigurationBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialCapabilityConfigurationQrCodeEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialCapabilityConfigurationMicroQrCodeEXT<'a> {
+        inner: sys::SpatialCapabilityConfigurationMicroQrCodeEXT,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialCapabilityConfigurationMicroQrCodeEXT<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialCapabilityConfigurationMicroQrCodeEXT {
+                    ty: sys::StructureType::SPATIAL_CAPABILITY_CONFIGURATION_MICRO_QR_CODE_EXT,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialCapabilityConfigurationMicroQrCodeEXT) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialCapabilityConfigurationMicroQrCodeEXT {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialCapabilityConfigurationMicroQrCodeEXT {
+            &self.inner
+        }
+        #[inline]
+        pub fn capability(mut self, value: SpatialCapabilityEXT) -> Self {
+            self.inner.capability = value;
+            self
+        }
+        #[inline]
+        pub fn enabled_components(mut self, value: &'a [SpatialComponentTypeEXT]) -> Self {
+            self.inner.enabled_components = value.as_ptr() as *const _ as _;
+            self.inner.enabled_component_count = value.len() as u32;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialCapabilityConfigurationMicroQrCodeEXT<'a> {
+        type Target = SpatialCapabilityConfigurationBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialCapabilityConfigurationMicroQrCodeEXT<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[repr(transparent)]
+    pub struct SpatialAnchorsCreateInfoBase<'a> {
+        _inner: sys::SpatialAnchorsCreateInfoBaseHeaderML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialAnchorsCreateInfoFromPoseML<'a> {
+        inner: sys::SpatialAnchorsCreateInfoFromPoseML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialAnchorsCreateInfoFromPoseML<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialAnchorsCreateInfoFromPoseML {
+                    ty: sys::StructureType::SPATIAL_ANCHORS_CREATE_INFO_FROM_POSE_ML,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialAnchorsCreateInfoFromPoseML) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialAnchorsCreateInfoFromPoseML {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialAnchorsCreateInfoFromPoseML {
+            &self.inner
+        }
+        #[inline]
+        pub fn base_space(mut self, value: &'a Space) -> Self {
+            self.inner.base_space = value.as_raw();
+            self
+        }
+        #[inline]
+        pub fn pose_in_base_space(mut self, value: Posef) -> Self {
+            self.inner.pose_in_base_space = value;
+            self
+        }
+        #[inline]
+        pub fn time(mut self, value: Time) -> Self {
+            self.inner.time = value;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialAnchorsCreateInfoFromPoseML<'a> {
+        type Target = SpatialAnchorsCreateInfoBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialAnchorsCreateInfoFromPoseML<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialAnchorsCreateInfoFromUuidsML<'a> {
+        inner: sys::SpatialAnchorsCreateInfoFromUuidsML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialAnchorsCreateInfoFromUuidsML<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialAnchorsCreateInfoFromUuidsML {
+                    ty: sys::StructureType::SPATIAL_ANCHORS_CREATE_INFO_FROM_UUIDS_ML,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialAnchorsCreateInfoFromUuidsML) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialAnchorsCreateInfoFromUuidsML {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialAnchorsCreateInfoFromUuidsML {
+            &self.inner
+        }
+        #[inline]
+        pub fn storage(mut self, value: &'a SpatialAnchorsStorageML) -> Self {
+            self.inner.storage = value.as_raw();
+            self
+        }
+        #[inline]
+        pub fn uuids(mut self, value: &'a [UuidEXT]) -> Self {
+            self.inner.uuids = value.as_ptr() as *const _ as _;
+            self.inner.uuid_count = value.len() as u32;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialAnchorsCreateInfoFromUuidsML<'a> {
+        type Target = SpatialAnchorsCreateInfoBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialAnchorsCreateInfoFromUuidsML<'a> {
+        fn default() -> Self {
+            Self::new()
+        }
+    }
+    #[repr(transparent)]
+    pub struct SpatialAnchorsQueryInfoBase<'a> {
+        _inner: sys::SpatialAnchorsQueryInfoBaseHeaderML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[derive(Copy, Clone)]
+    #[repr(transparent)]
+    pub struct SpatialAnchorsQueryInfoRadiusML<'a> {
+        inner: sys::SpatialAnchorsQueryInfoRadiusML,
+        _marker: PhantomData<&'a ()>,
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> SpatialAnchorsQueryInfoRadiusML<'a> {
+        #[inline]
+        pub fn new() -> Self {
+            Self {
+                inner: sys::SpatialAnchorsQueryInfoRadiusML {
+                    ty: sys::StructureType::SPATIAL_ANCHORS_QUERY_INFO_RADIUS_ML,
+                    ..unsafe { mem::zeroed() }
+                },
+                _marker: PhantomData,
+            }
+        }
+        #[doc = r" Initialize with the supplied raw values"]
+        #[doc = r""]
+        #[doc = r" # Safety"]
+        #[doc = r""]
+        #[doc = r" The guarantees normally enforced by this builder (e.g. lifetimes) must be"]
+        #[doc = r" preserved."]
+        #[inline]
+        pub unsafe fn from_raw(inner: sys::SpatialAnchorsQueryInfoRadiusML) -> Self {
+            Self {
+                inner,
+                _marker: PhantomData,
+            }
+        }
+        #[inline]
+        pub fn into_raw(self) -> sys::SpatialAnchorsQueryInfoRadiusML {
+            self.inner
+        }
+        #[inline]
+        pub fn as_raw(&self) -> &sys::SpatialAnchorsQueryInfoRadiusML {
+            &self.inner
+        }
+        #[inline]
+        pub fn base_space(mut self, value: &'a Space) -> Self {
+            self.inner.base_space = value.as_raw();
+            self
+        }
+        #[inline]
+        pub fn center(mut self, value: Vector3f) -> Self {
+            self.inner.center = value;
+            self
+        }
+        #[inline]
+        pub fn time(mut self, value: Time) -> Self {
+            self.inner.time = value;
+            self
+        }
+        #[inline]
+        pub fn radius(mut self, value: f32) -> Self {
+            self.inner.radius = value;
+            self
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Deref for SpatialAnchorsQueryInfoRadiusML<'a> {
+        type Target = SpatialAnchorsQueryInfoBase<'a>;
+        #[inline]
+        fn deref(&self) -> &Self::Target {
+            unsafe { mem::transmute(&self.inner) }
+        }
+    }
+    #[allow(clippy::needless_lifetimes)]
+    impl<'a> Default for SpatialAnchorsQueryInfoRadiusML<'a> {
         fn default() -> Self {
             Self::new()
         }
