@@ -4383,7 +4383,7 @@ impl<'a> StartColocationAdvertisementCompleteMETA<'a> {
         (self.0).result
     }
     #[inline]
-    pub fn advertisement_uuid(self) -> Uuid {
+    pub fn advertisement_uuid(self) -> sys::Uuid {
         (self.0).advertisement_uuid
     }
 }
@@ -4469,11 +4469,11 @@ impl<'a> ColocationDiscoveryResultMETA<'a> {
         (self.0).discovery_request_id
     }
     #[inline]
-    pub fn advertisement_uuid(self) -> Uuid {
+    pub fn advertisement_uuid(self) -> sys::Uuid {
         (self.0).advertisement_uuid
     }
     #[inline]
-    pub fn buffer(self) -> [u8; MAX_COLOCATION_DISCOVERY_BUFFER_SIZE_META] {
+    pub fn buffer(self) -> [u8; sys::MAX_COLOCATION_DISCOVERY_BUFFER_SIZE_META] {
         (self.0).buffer
     }
 }
@@ -10983,7 +10983,7 @@ pub(crate) mod builder {
             &self.inner
         }
         #[inline]
-        pub fn groups(mut self, value: &'a [Uuid]) -> Self {
+        pub fn groups(mut self, value: &'a [sys::Uuid]) -> Self {
             self.inner.groups = value.as_ptr() as *const _ as _;
             self.inner.group_count = value.len() as u32;
             self
@@ -11112,8 +11112,8 @@ pub(crate) mod builder {
             self
         }
         #[inline]
-        pub fn spatial_context(mut self, value: &'a SpatialContextEXT) -> Self {
-            self.inner.spatial_context = value.as_raw();
+        pub fn spatial_context(mut self, value: &'a sys::SpatialContextEXT) -> Self {
+            self.inner.spatial_context = *value;
             self
         }
     }
@@ -11176,8 +11176,8 @@ pub(crate) mod builder {
             self
         }
         #[inline]
-        pub fn snapshot(mut self, value: &'a SpatialSnapshotEXT) -> Self {
-            self.inner.snapshot = value.as_raw();
+        pub fn snapshot(mut self, value: &'a sys::SpatialSnapshotEXT) -> Self {
+            self.inner.snapshot = *value;
             self
         }
     }
@@ -11245,8 +11245,8 @@ pub(crate) mod builder {
             self
         }
         #[inline]
-        pub fn persistence_context(mut self, value: &'a SpatialPersistenceContextEXT) -> Self {
-            self.inner.persistence_context = value.as_raw();
+        pub fn persistence_context(mut self, value: &'a sys::SpatialPersistenceContextEXT) -> Self {
+            self.inner.persistence_context = *value;
             self
         }
     }
@@ -11314,8 +11314,8 @@ pub(crate) mod builder {
             self
         }
         #[inline]
-        pub fn persist_uuid(mut self, value: Uuid) -> Self {
-            self.inner.persist_uuid = value.inner;
+        pub fn persist_uuid(mut self, value: sys::Uuid) -> Self {
+            self.inner.persist_uuid = value;
             self
         }
     }
@@ -11770,7 +11770,7 @@ pub(crate) mod builder {
             self
         }
         #[inline]
-        pub fn mesh_block_states(mut self, value: &'a [WorldMeshBlockStateML<'a>]) -> Self {
+        pub fn mesh_block_states(mut self, value: &'a [sys::WorldMeshBlockStateML]) -> Self {
             self.inner.mesh_block_states = value.as_ptr() as *const _ as _;
             self.inner.mesh_block_state_capacity_input = value.len() as u32;
             self
@@ -11835,7 +11835,7 @@ pub(crate) mod builder {
             self
         }
         #[inline]
-        pub fn blocks(mut self, value: &'a [WorldMeshBlockML<'a>]) -> Self {
+        pub fn blocks(mut self, value: &'a [sys::WorldMeshBlockML]) -> Self {
             self.inner.blocks = value.as_ptr() as *const _ as _;
             self.inner.block_count = value.len() as u32;
             self
@@ -11900,8 +11900,8 @@ pub(crate) mod builder {
             self
         }
         #[inline]
-        pub fn snapshot(mut self, value: &'a SenseDataSnapshotBD) -> Self {
-            self.inner.snapshot = value.as_raw();
+        pub fn snapshot(mut self, value: &'a sys::SenseDataSnapshotBD) -> Self {
+            self.inner.snapshot = *value;
             self
         }
     }
@@ -11964,8 +11964,8 @@ pub(crate) mod builder {
             self
         }
         #[inline]
-        pub fn anchor(mut self, value: &'a AnchorBD) -> Self {
-            self.inner.anchor = value.as_raw();
+        pub fn anchor(mut self, value: &'a sys::AnchorBD) -> Self {
+            self.inner.anchor = *value;
             self
         }
         #[inline]
@@ -12442,8 +12442,8 @@ pub(crate) mod builder {
             &self.inner
         }
         #[inline]
-        pub fn storage(mut self, value: &'a SpatialAnchorsStorageML) -> Self {
-            self.inner.storage = value.as_raw();
+        pub fn storage(mut self, value: &'a sys::SpatialAnchorsStorageML) -> Self {
+            self.inner.storage = *value;
             self
         }
         #[inline]

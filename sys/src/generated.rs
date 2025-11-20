@@ -8028,6 +8028,26 @@ handle!(SpatialContextEXT);
 #[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct SpatialEntityEXT(u64);
 handle!(SpatialEntityEXT);
+#[doc = "See [XrSpatialEntityIdEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialEntityIdEXT)"]
+#[repr(transparent)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
+pub struct SpatialEntityIdEXT(u64);
+handle!(SpatialEntityIdEXT);
+#[doc = "See [XrSpatialBufferIdEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialBufferIdEXT)"]
+#[repr(transparent)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
+pub struct SpatialBufferIdEXT(u64);
+handle!(SpatialBufferIdEXT);
+#[doc = "See [XrRenderModelIdEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrRenderModelIdEXT)"]
+#[repr(transparent)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
+pub struct RenderModelIdEXT(u64);
+handle!(RenderModelIdEXT);
+#[doc = "See [XrSpatialEntityIdBD](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialEntityIdBD)"]
+#[repr(transparent)]
+#[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
+pub struct SpatialEntityIdBD(u64);
+handle!(SpatialEntityIdBD);
 #[doc = "See [XrSpatialSnapshotEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialSnapshotEXT)"]
 #[repr(transparent)]
 #[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
@@ -15052,7 +15072,7 @@ impl SpatialComponentParentListEXT {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, Debug, Default, PartialEq)]
+#[derive(Copy, Clone, Debug, PartialEq)]
 #[doc = "See [XrSpatialMeshDataEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialMeshDataEXT) - defined by [XR_EXT_spatial_entity](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XR_EXT_spatial_entity)"]
 pub struct SpatialMeshDataEXT {
     pub origin: Posef,
@@ -15409,7 +15429,7 @@ impl SpatialComponentMesh2DListEXT {
     }
 }
 #[repr(C)]
-#[derive(Copy, Clone, Debug, Default, PartialEq)]
+#[derive(Copy, Clone, Debug, PartialEq)]
 #[doc = "See [XrSpatialPolygon2DDataEXT](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XrSpatialPolygon2DDataEXT) - defined by [XR_EXT_spatial_plane_tracking](https://www.khronos.org/registry/OpenXR/specs/1.1/html/xrspec.html#XR_EXT_spatial_plane_tracking)"]
 pub struct SpatialPolygon2DDataEXT {
     pub origin: Posef,
